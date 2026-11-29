@@ -49,7 +49,7 @@
   <section class="wrap why" id="why">
     <div class="head"><p class="eyebrow">Why Mesale OS</p><h2>Simple to start, yours to shape</h2></div>
     <div class="cards">
-      <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Newest hardware support</h3><p>Recent kernel, Mesa and firmware from Debian backports, so new graphics cards and laptops just work.</p></article>
+      <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Newest hardware support</h3><p>Recent kernel, Mesa and firmware from Debian sid, so new graphics cards and laptops just work.</p></article>
       <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></svg><h3>Only what you pick</h3><p>{{FEATURE_COUNT}} optional features, one checkbox each. Nothing is bundled or preselected behind your back.</p></article>
       <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 15h-4l-1 .6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4zM7 11v3M5.5 12.5h3M16 12h.01M18 13.5h.01"/></svg><h3>Ready for games</h3><p>Steam, GameMode, MangoHud and Proton tools are one click away. NVIDIA drivers install only if you ask.</p></article>
       <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><h3>Open from top to bottom</h3><p>Packages, artwork, the ISO and this page are built in public from one Nix flake. Free software under the GPL.</p></article>
@@ -84,9 +84,9 @@
   <section class="wrap base" id="base">
     <div class="head"><p class="eyebrow">Under the hood</p><h2>What it is made of</h2></div>
     <dl>
-      <div><dt>Debian 13</dt><dd>The base system, with Debian's security updates.</dd></div>
-      <div><dt>Kernel, Mesa, firmware</dt><dd>From Debian backports. <span data-version="linux-image-amd64"></span></dd></div>
-      <div><dt>GNOME</dt><dd>From Debian testing, with the libraries it needs. <span data-version="gnome-shell"></span></dd></div>
+      <div><dt>Debian sid</dt><dd>The base system: Debian unstable, updated continuously.</dd></div>
+      <div><dt>Kernel, Mesa, firmware</dt><dd>From Debian sid. <span data-version="linux-image-amd64"></span></dd></div>
+      <div><dt>GNOME</dt><dd>From Debian sid, like the rest of the system. <span data-version="gnome-shell"></span></dd></div>
       <div><dt>NVIDIA</dt><dd>NVIDIA's own repository, for GTX 16, RTX and newer. Older cards use nouveau.</dd></div>
       <div><dt>File system</dt><dd>ext4, btrfs or xfs, with optional encryption.</dd></div>
       <div><dt>Nix</dt><dd>Artwork, packages, ISO tools and this page are built through one flake.</dd></div>
@@ -95,7 +95,7 @@
 
   <section class="wrap faq" id="faq">
     <div class="head"><p class="eyebrow">Questions</p><h2>Good to know</h2></div>
-    <details><summary>Is it ready for everyday use?</summary><p>Not yet. Mesale OS is in development. GNOME and the libraries it pulls in come from Debian testing, so their security fixes can arrive later than in stable. Try it in a virtual machine or on a spare computer first.</p></details>
+    <details><summary>Is it ready for everyday use?</summary><p>Not yet. Mesale OS is in development. The whole system follows Debian unstable (sid), which gets the newest software first but can occasionally break on an update. Try it in a virtual machine or on a spare computer first.</p></details>
     <details><summary>Can I add or remove things after installing?</summary><p>Yes. Open Mesale Center, or run <code>mesale-feature add</code> and <code>mesale-feature remove</code> in a terminal. The feature list above writes that command for you.</p></details>
     <details><summary>How do updates work?</summary><p>Debian packages update through Debian as usual. Mesale's own packages come from a signed repository that is rebuilt on every change.</p></details>
     <details><summary>A blue screen asks me to “Enroll MOK”. What is it?</summary><p>With Secure Boot on, your computer asks once before it trusts the Mesale kernel or the NVIDIA driver. Choose Enroll MOK, Continue, Yes, and type the password <code>mesale</code>. The <a href="guides.html#secure-boot">Secure Boot guide</a> explains it step by step.</p></details>

@@ -36,7 +36,6 @@ GROUP=gaming             # apps system drivers terminal gaming development more
 NAME="Steam"
 DESC="One short line"
 NET=1                    # needs a network
-TESTING=1                # optional: install from Debian testing, like GNOME (GNOME apps)
 PKGS="steam-devices"     # Debian packages
 FLATPAKS="com.valvesoftware.Steam"
 BIN=steam                # optional: command that proves it is installed
@@ -55,7 +54,7 @@ The maintainer creates the key once with `nix run .#create-signing-key`. The pri
 ## Things that break easily
 
 - `GRUB_DISTRIBUTOR` must start with `debian` and `efiBootloaderId` must be `debian`. The signed GRUB only looks in `/EFI/debian`.
-- Packages from testing are pinned by source at build time (`build/forky_pins.py`). Python modules follow the same pin.
+- The whole system comes from Debian sid. Never add a second Debian suite or apt pins: mixing releases is what we moved away from.
 - GNOME Shell APIs change every release. Check the running version's JavaScript before using one.
 - Blur My Shell: keep `settings-version` at the extension's current value, or its migration crashes on our custom pipeline.
 - Dash to Panel: monitor settings are keyed `"0"` to `"3"` in JSON strings.

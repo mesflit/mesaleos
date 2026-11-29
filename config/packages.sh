@@ -21,11 +21,10 @@ GRAPHICS="mesa-vulkan-drivers mesa-va-drivers libgl1-mesa-dri libegl-mesa0 libgl
 
 VM_GUEST="spice-vdagent qemu-guest-agent open-vm-tools-desktop"
 
-# Installed together with GNOME from testing. Built from stable, these would pull
-# a second ICU and a second Evolution Data Server next to the ones GNOME uses.
+# Desktop pieces GNOME does not pull in by itself (Recommends are off).
 DESKTOP_EXTRA="xdg-desktop-portal-gtk libpam-gnome-keyring xfsprogs"
 
-# Newest GNOME, from Debian testing. Its dependencies follow automatically.
+# GNOME from Debian sid. Its dependencies follow automatically.
 GNOME="gnome-shell gnome-session gdm3 gnome-control-center gnome-settings-daemon
   mutter-common xwayland nautilus ptyxis gnome-text-editor loupe papers
   gnome-software gnome-software-plugin-flatpak gnome-software-plugin-deb xdg-desktop-portal-gnome

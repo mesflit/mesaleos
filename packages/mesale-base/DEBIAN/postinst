@@ -9,3 +9,5 @@ if debian /etc/motd; then : >/etc/motd; fi
 # Installed before this package came along; mesale-identity keeps them away from now on.
 rm -f /usr/share/gnome-background-properties/debian-*.xml /etc/xdg/kcm-about-distrorc
 [ -e /usr/share/plymouth/themes/mesale/mesale.plymouth ] && plymouth-set-default-theme mesale || true
+# The base moved from stable plus testing pins to sid alone; the old pins no longer apply.
+rm -f /etc/apt/preferences.d/mesale /etc/apt/preferences.d/mesale-gnome

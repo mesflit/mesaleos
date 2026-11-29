@@ -31,19 +31,6 @@ tzdata tzdata/Zones/Etc select UTC
 EOF
 }
 
-# Pin every source package that came from testing, so upgrades and sibling
-# packages (-dev, i386, ...) keep coming from the same place.
-pin_testing() {
-  cp build/forky_pins.py "$ROOT/tmp/"
-  in_chroot "$ROOT" python3 /tmp/forky_pins.py >"$WORK/testing-sources.txt"
-  cat >"$ROOT/etc/apt/preferences.d/mesale-gnome" <<EOF
-Explanation: GNOME and what it requires, from Debian testing (generated at build time)
-Package: $(cat "$WORK/testing-sources.txt") python3 python3-* libpython3-*
-Pin: release n=forky
-Pin-Priority: 900
-EOF
-}
-
 install_system() {
   say "System"
   rm -rf "$ROOT" "$ROOT.ok"
@@ -61,8 +48,7 @@ install_system() {
   preseed
   apt_install $CORE $NETWORK $KERNEL $FIRMWARE $BOOT $GRAPHICS $VM_GUEST
   say "GNOME"
-  apt_install -t forky $GNOME $DESKTOP_EXTRA
-  pin_testing
+  apt_install $GNOME $DESKTOP_EXTRA
   apt_install mesale-live $APPS
   apt_install $OFFLINE_FEATURES
   echo $OFFLINE_FEATURES >"$ROOT/usr/share/mesale/offline-packages" # the installer drops the unused ones

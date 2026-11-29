@@ -6,13 +6,11 @@ A Linux desktop you assemble yourself: a Debian base with the newest kernel, dri
 
 **Website:** https://mesflit.github.io/mesaleos  ·  **Builds:** [Releases](https://github.com/mesflit/mesaleos/releases)
 
-> In development. GNOME and the libraries it needs come from Debian testing. Try it in a virtual machine first.
+> In development. The whole system follows Debian unstable (sid), so updates can occasionally break things. Try it in a virtual machine first.
 
 | Part | Source |
 |---|---|
-| Base system | Debian 13 (trixie) |
-| Kernel, Mesa, firmware | trixie-backports |
-| GNOME 51 and its dependencies | Debian testing, pinned per source package |
+| Base system, kernel, Mesa, firmware, GNOME | Debian unstable (sid), one suite with no pinning |
 | NVIDIA driver | NVIDIA's Debian repository, only if you select it |
 | Installer | Calamares, starts by itself in the live session |
 
