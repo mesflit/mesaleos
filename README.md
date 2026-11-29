@@ -60,7 +60,7 @@ line, so you can see which ones they are.
 
 Mistakes do get through this way. If something looks wrong, such as a packaging choice,
 a security concern or anything that does not fit Debian practice, please
-[open an issue](https://github.com/mesflit/mesaleos/issues). Several fixes came from exactly that.
+[open an issue](https://github.com/mesflit/mesaleos/issues). The move to a pure Debian sid base came from exactly that kind of feedback.
 
 ## License
 
