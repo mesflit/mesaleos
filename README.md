@@ -8,6 +8,8 @@ A Linux desktop you assemble yourself: a Debian base with the newest kernel, dri
 
 > In development. The whole system follows Debian unstable (sid), so updates can occasionally break things. Try it in a virtual machine first.
 
+> Built with AI: most of the code is written by Claude. See [How it's made](#how-its-made).
+
 | Part | Source |
 |---|---|
 | Base system, kernel, Mesa, firmware, GNOME | Debian unstable (sid), one suite with no pinning |
@@ -48,6 +50,17 @@ nix run
 | `vendor/` | Archive keys and repository definitions |
 
 Contributors and coding agents: read [AGENTS.md](AGENTS.md).
+
+## How it's made
+
+Mesale OS is a one-person project built with an AI coding assistant, Claude (Anthropic).
+Claude writes most of the code. I decide what the system should be, test it on my own
+hardware and steer it from there. Commits Claude worked on carry a `Co-Authored-By: Claude`
+line, so you can see which ones they are.
+
+Mistakes do get through this way. If something looks wrong, such as a packaging choice,
+a security concern or anything that does not fit Debian practice, please
+[open an issue](https://github.com/mesflit/mesaleos/issues). Several fixes came from exactly that.
 
 ## License
 
