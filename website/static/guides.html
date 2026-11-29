@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guides · Mesale OS</title>
+<meta name="description" content="How to use Secure Boot, the Mesale kernel and Android apps on Mesale OS, and what to do when something goes wrong.">
+<meta name="theme-color" content="#3f86d8">
+<link rel="icon" href="img/mesale-logo.svg">
+<link rel="stylesheet" href="style.css">
+<style>
+  .hero.guide { padding-block: 128px 64px; }
+  main.guide-body { display: block; max-width: 808px; padding-block: 24px 96px; }
+  .guide-body .steps { margin: 16px 0; }
+  .guide-body section { padding-block: 40px 8px; scroll-margin-top: 80px; }
+  .guide-body h2 { margin-bottom: 12px; }
+  .guide-body pre { margin: 12px 0 20px; padding: 14px 16px; overflow-x: auto; border-radius: 12px;
+    background: rgba(20, 40, 70, .9); color: #eef5ff; font: 14px/1.6 ui-monospace, monospace; }
+  .guide-body pre code { background: none; padding: 0; color: inherit; }
+  .guide-body ol.plain, .guide-body ul.plain { padding-left: 1.3em; }
+  .guide-body ol.plain li, .guide-body ul.plain li { margin: 6px 0; }
+  .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+</style>
+</head>
+<body data-look="day">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/mesale-flame.svg" width="28" height="28" alt="">Mesale OS</a>
+    <span class="links"><a href="./#features">Features</a><a href="./#install">Install</a><a href="guides.html">Guides</a><a href="./#faq">FAQ</a></span>
+    <a class="button small" href="./#install">Download</a>
+  </div>
+</nav>
+
+<header class="hero guide">
+  <div class="wrap">
+    <div class="pitch">
+      <p class="badge"><span class="star" aria-hidden="true">✦</span> Guides</p>
+      <h1>Step by step</h1>
+      <p class="lead">Secure Boot, the Mesale kernel and Android apps, and what to do when something goes wrong.</p>
+      <p class="toc">
+        <a class="button quiet small" href="#secure-boot">Secure Boot</a>
+        <a class="button quiet small" href="#enable-secure-boot">Turn Secure Boot on</a>
+        <a class="button quiet small" href="#kernel">Mesale kernel</a>
+        <a class="button quiet small" href="#android">Android apps</a>
+        <a class="button quiet small" href="#problems">Problems</a>
+      </p>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap guide-body">
+
+  <section id="secure-boot">
+    <p class="eyebrow">Secure Boot</p>
+    <h2>The one-time key question</h2>
+    <p>With Secure Boot on, your computer only starts software signed with a key it trusts. It trusts Debian's kernel out of the box. Three things in Mesale OS are signed with Mesale's own keys, so the computer has to be told once to trust them:</p>
+    <ul class="plain">
+      <li>the <b>Mesale kernel</b>,</li>
+      <li>the <b>NVIDIA</b> driver,</li>
+      <li>the <b>Acer Nitro</b> keyboard and fan driver.</li>
+    </ul>
+    <p>When you install one of them with Secure Boot on, Mesale OS asks for that trust by itself. You only confirm it at the next start:</p>
+    <ol class="steps">
+      <li><h3>Restart</h3><p>A blue screen, <i>Perform MOK management</i>, appears. Press any key within 10 seconds.</p></li>
+      <li><h3>Enroll MOK</h3><p>Choose <b>Enroll MOK</b>, then <b>Continue</b> and <b>Yes</b>.</p></li>
+      <li><h3>Password</h3><p>Type <code>mesale</code> and choose <b>Reboot</b>. Done for good.</p></li>
+    </ol>
+    <p>This happens once per key. Every later update is signed with the same key and starts without asking. Secure Boot off? Then nothing is asked and everything simply starts.</p>
+  </section>
+
+  <section id="enable-secure-boot">
+    <p class="eyebrow">Secure Boot</p>
+    <h2>Turning Secure Boot on later</h2>
+    <p>Mesale OS asks for the keys only while Secure Boot is on. If you installed the Mesale kernel or NVIDIA with it off, add the keys <b>before</b> you turn it on, or those will not start.</p>
+    <ol class="plain">
+      <li>Queue the keys you have. Each one asks for a password twice: type <code>mesale</code>. Nothing shows while you type.
+<pre><code>for key in /usr/share/mesale-linux/mesale-kernel.der /var/lib/dkms/mok.pub; do
+  [ -f "$key" ] &amp;&amp; sudo mokutil --import "$key"
+done</code></pre></li>
+      <li>Restart and confirm them on the blue screen, as <a href="#secure-boot">above</a>.</li>
+      <li>Check that they are in. Each key should say <i>is already enrolled</i>:
+<pre><code>mokutil --test-key /usr/share/mesale-linux/mesale-kernel.der
+mokutil --test-key /var/lib/dkms/mok.pub</code></pre></li>
+      <li>Open the firmware settings:
+<pre><code>systemctl reboot --firmware-setup</code></pre>
+      If that does not work, press <kbd>F2</kbd>, <kbd>Del</kbd> or <kbd>F10</kbd> while the maker's logo shows.</li>
+      <li>Find <b>Secure Boot</b>, usually under <i>Boot</i> or <i>Security</i>, and set it to <b>Enabled</b>.
+        <ul class="plain">
+          <li>Greyed out? Many laptops, Acer among them, first need <b>Set Supervisor Password</b> under <i>Security</i>. Do not forget it.</li>
+          <li>Shows <i>Setup Mode</i> or no keys? Choose <b>Restore Factory Keys</b>.</li>
+        </ul></li>
+      <li>Save and exit, usually <kbd>F10</kbd>. Then check:
+<pre><code>mokutil --sb-state</code></pre></li>
+    </ol>
+    <p>If the computer no longer starts, turn Secure Boot off again in the same place. Everything starts as before.</p>
+  </section>
+
+  <section id="kernel">
+    <p class="eyebrow">Kernel</p>
+    <h2>The Mesale kernel</h2>
+    <p>A kernel tuned for the desktop and games: the BORE scheduler, a 1000 Hz tick, full preemption, NTSYNC for Wine and Proton, BBR networking, and Android support for Droidloom. It is optional, under <i>Drivers</i> in Mesale Center.</p>
+<pre><code>mesale-feature add mesale-kernel</code></pre>
+    <p>Restart, confirm the key if Secure Boot asks (<a href="#secure-boot">see above</a>), then check:</p>
+<pre><code>uname -r</code></pre>
+    <p>It shows a version ending in <code>-mesale</code>. Updates arrive with your normal system updates. The previous kernel stays installed: pick it under <b>Advanced options</b> in the start menu whenever you need it. To go back for good: <code>mesale-feature remove mesale-kernel</code>.</p>
+  </section>
+
+  <section id="android">
+    <p class="eyebrow">Android</p>
+    <h2>Android apps with Droidloom</h2>
+    <p><a href="https://github.com/denialwm/droidloom">Droidloom</a> runs Android apps in their own desktop windows. It needs the Mesale kernel.</p>
+    <ol class="plain">
+      <li>Install the <a href="#kernel">Mesale kernel</a> and restart.</li>
+      <li>Install Droidloom. It downloads about 1 GB.
+<pre><code>mesale-feature add droidloom</code></pre></li>
+      <li>Want the Play Store? Add it <b>before</b> the first start:
+<pre><code>mesale-feature add droidloom-gapps</code></pre></li>
+      <li>Start Android. The first start asks for your password once and takes a few minutes.
+<pre><code>droidloomctl start</code></pre></li>
+    </ol>
+    <p>To update Droidloom, run <code>mesale-feature add droidloom</code> again. If something does not work, <code>droidloom-doctor</code> says what is missing.</p>
+  </section>
+
+  <section id="problems" class="faq">
+    <p class="eyebrow">Problems</p>
+    <h2>When something goes wrong</h2>
+    <details><summary>“You need to load the kernel first” or “bad shim signature”</summary>
+      <p>Secure Boot is on and the Mesale kernel's key is not confirmed yet. In the start menu choose <b>Advanced options</b> and the kernel ending in <code>-amd64</code>. Then <a href="#enable-secure-boot">queue the keys</a>, restart and confirm them on the blue screen.</p></details>
+    <details><summary>I missed the blue screen</summary>
+      <p>See what is still waiting with <code>mokutil --list-new</code>. If nothing is, queue the key again, as in <a href="#enable-secure-boot">step 1</a>, and restart. This time press a key as soon as the blue screen shows.</p></details>
+    <details><summary>The NVIDIA driver stopped working after turning Secure Boot on</summary>
+      <p>Its key is not confirmed: <code>mokutil --test-key /var/lib/dkms/mok.pub</code> says <i>is not enrolled</i>. Queue it with <code>sudo mokutil --import /var/lib/dkms/mok.pub</code>, password <code>mesale</code>, restart and confirm it.</p></details>
+    <details><summary>Droidloom says “Android stopped before it was ready”</summary>
+      <p>The running kernel has no Android support. <code>uname -r</code> should end in <code>-mesale</code> and <code>grep binder /proc/filesystems</code> should print a line. If not, install the <a href="#kernel">Mesale kernel</a> and restart. <code>droidloom-doctor</code> shows anything else that is missing.</p></details>
+    <details><summary>Still stuck?</summary>
+      <p><a href="https://github.com/mesflit/mesaleos/issues">Report a problem</a> with what you ran and what it printed.</p></details>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p class="brand"><img src="img/mesale-flame.svg" width="36" height="36" alt="">Mesale OS</p>
+  <p>Free software under the GNU GPL, version 3 or later.</p>
+  <p class="links"><a href="https://github.com/mesflit/mesaleos">Source on GitHub</a><a href="https://github.com/mesflit/mesaleos/releases">All builds</a><a href="https://github.com/mesflit/mesaleos/issues">Report a problem</a></p>
+</div></footer>
+</body>
+</html>

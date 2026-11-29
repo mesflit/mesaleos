@@ -18,7 +18,7 @@
 <nav class="top" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#"><img src="img/mesale-flame.svg" width="28" height="28" alt="">Mesale OS</a>
-    <span class="links"><a href="#why">Why</a><a href="#screenshots">Screenshots</a><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">FAQ</a></span>
+    <span class="links"><a href="#why">Why</a><a href="#screenshots">Screenshots</a><a href="#features">Features</a><a href="#install">Install</a><a href="guides.html">Guides</a><a href="#faq">FAQ</a></span>
     <a class="button small" href="#install">Download</a>
   </div>
 </nav>
@@ -98,6 +98,7 @@
     <details><summary>Is it ready for everyday use?</summary><p>Not yet. Mesale OS is in development. GNOME and the libraries it pulls in come from Debian testing, so their security fixes can arrive later than in stable. Try it in a virtual machine or on a spare computer first.</p></details>
     <details><summary>Can I add or remove things after installing?</summary><p>Yes. Open Mesale Center, or run <code>mesale-feature add</code> and <code>mesale-feature remove</code> in a terminal. The feature list above writes that command for you.</p></details>
     <details><summary>How do updates work?</summary><p>Debian packages update through Debian as usual. Mesale's own packages come from a signed repository that is rebuilt on every change.</p></details>
+    <details><summary>A blue screen asks me to “Enroll MOK”. What is it?</summary><p>With Secure Boot on, your computer asks once before it trusts the Mesale kernel or the NVIDIA driver. Choose Enroll MOK, Continue, Yes, and type the password <code>mesale</code>. The <a href="guides.html#secure-boot">Secure Boot guide</a> explains it step by step.</p></details>
     <details><summary>Does it work with my NVIDIA card?</summary><p>GTX 16, RTX and newer cards can use NVIDIA's driver, which is downloaded from NVIDIA only if you select it. Older cards use the open nouveau driver.</p></details>
     <details><summary>Why is every release named after something in the sky?</summary><p>The desktop is all sky: clouds, dawn, dusk and night. So every release is named after a celestial body: a star, a planet, a moon. This one is “{{CODENAME}}”.</p></details>
     <details><summary>What does the name mean?</summary><p>Mesale is short for <i>meşale</i>, Turkish for torch.</p></details>
@@ -107,7 +108,7 @@
 <footer><div class="wrap">
   <p class="brand"><img src="img/mesale-flame.svg" width="36" height="36" alt="">Mesale OS</p>
   <p>{{VERSION}} “{{CODENAME}}”. Free software under the GNU GPL, version 3 or later.</p>
-  <p class="links"><a href="{{REPO}}">Source on GitHub</a><a href="{{REPO}}/releases">All builds</a><a href="{{REPO}}/issues">Report a problem</a></p>
+  <p class="links"><a href="{{REPO}}">Source on GitHub</a><a href="{{REPO}}/releases">All builds</a><a href="guides.html">Guides</a><a href="{{REPO}}/issues">Report a problem</a></p>
 </div></footer>
 <script type="application/json" id="search-data">{{SEARCH}}</script>
 <script type="module" src="app.js"></script>
