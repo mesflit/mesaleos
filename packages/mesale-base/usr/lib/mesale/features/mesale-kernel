@@ -3,10 +3,10 @@ NAME="Mesale kernel"
 DESC="Responsive kernel: BORE, 1000 Hz, NTSYNC, Android support for Droidloom; restart after"
 NET=1
 PKGS="linux-image-mesale linux-headers-mesale"
-# Built by github.com/mesflit/linux; its apt repository is signed with the Mesale OS key.
+# Built by github.com/mesflit/linux; its apt repository has its own key, in mesale-base.
 # The previous kernel stays installed, under GRUB's Advanced options.
 prepare() {
-  printf 'Types: deb\nURIs: https://github.com/mesflit/linux/releases/download/apt/\nSuites: ./\nSigned-By: /usr/share/keyrings/mesale-archive.asc\n' \
+  printf 'Types: deb\nURIs: https://github.com/mesflit/linux/releases/download/apt/\nSuites: ./\nSigned-By: /usr/share/keyrings/mesale-linux-archive.asc\n' \
     >/etc/apt/sources.list.d/mesale-linux.sources
   "${APT[@]}" update
   # An unsigned kernel would not start with Secure Boot on, and GRUB starts it by default.
