@@ -77,11 +77,11 @@ fi
 # The same steps as Droidloom's pacman hooks, as dpkg maintainer scripts.
 scripts() {
   local dir=$1 name=$2 helper="[ -x $HELPER ] && $HELPER"
-  case "$name" in
-    droidloom-gapps) printf '#!/bin/sh\nset -e\ncase "$1" in install|upgrade) %s before-upgrade ;; esac\nexit 0\n' "$helper" >"$dir/preinst"
-      printf '#!/bin/sh\nset -e\n[ "$1" = remove ] && %s before-upgrade\nexit 0\n' "$helper" >"$dir/prerm" ;;
-    *) printf '#!/bin/sh\nset -e\n[ "$1" = upgrade ] && %s before-upgrade\nexit 0\n' "$helper" >"$dir/preinst" ;;
-  esac
+  # Like 60-droidloom-upgrade.hook: only upgrading the runtime or the Android images
+  # stops Droidloom first. Google apps go in before Android first starts, with no
+  # Android storage yet, so before-upgrade has nothing to stop and fails there.
+  [ "$name" = droidloom-gapps ] ||
+    printf '#!/bin/sh\nset -e\n[ "$1" = upgrade ] && %s before-upgrade\nexit 0\n' "$helper" >"$dir/preinst"
   [ "$name" = droidloom-runtime ] &&
     printf '#!/bin/sh\nset -e\n[ "$1" = remove ] && %s before-remove\nexit 0\n' "$helper" >"$dir/prerm"
   # Pacman runs after-install once per transaction; dpkg configures the runtime and
