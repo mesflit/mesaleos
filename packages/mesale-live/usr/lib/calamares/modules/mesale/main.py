@@ -10,7 +10,7 @@ def pretty_status_message(): return status
 
 # Virtual machine guest tools by systemd-detect-virt name (see config/packages.sh)
 VM_GUEST = {"kvm": ["spice-vdagent", "qemu-guest-agent"], "qemu": ["spice-vdagent", "qemu-guest-agent"],
-            "vmware": ["open-vm-tools-desktop", "open-vm-tools"]}
+            "vmware": ["open-vm-tools-desktop", "open-vm-tools"], "oracle": ["virtualbox-guest-utils"]}
 # Needed by the installed system. Tools for filesystems, encryption and hardware it does not use are dropped.
 KEEP = ["cryptsetup-initramfs", "cryptsetup", "btrfs-progs", "xfsprogs", "dosfstools", "e2fsprogs", "efibootmgr", "sudo", "pciutils", "mesale-desktop", "xwayland"]
 LIVE = ["mesale-live", "live-boot", "live-boot-initramfs-tools", "live-config", "live-config-systemd", "live-tools", "calamares"]

@@ -19,7 +19,7 @@ BOOT="grub-efi-amd64 grub-efi-amd64-signed shim-signed grub-pc-bin efibootmgr os
 
 GRAPHICS="mesa-vulkan-drivers mesa-va-drivers libgl1-mesa-dri libegl-mesa0 libglx-mesa0"
 
-VM_GUEST="spice-vdagent qemu-guest-agent open-vm-tools-desktop"
+VM_GUEST="spice-vdagent qemu-guest-agent open-vm-tools-desktop virtualbox-guest-utils"
 
 # Desktop pieces GNOME does not pull in by itself (Recommends are off).
 DESKTOP_EXTRA="xdg-desktop-portal-gtk libpam-gnome-keyring xfsprogs"

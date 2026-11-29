@@ -1,0 +1,6 @@
+#!/bin/sh
+# In VirtualBox, GNOME's hardware cursor is not drawn by the virtual GPU, so the mouse
+# pointer is invisible. Draw it in software there; everywhere else nothing changes.
+if [ "$(systemd-detect-virt --vm 2>/dev/null)" = oracle ]; then
+  echo MUTTER_DEBUG_DISABLE_HW_CURSORS=1
+fi

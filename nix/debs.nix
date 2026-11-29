@@ -77,12 +77,13 @@ runCommand "mesale-repo"
     mkdir $out
     for p in pkg/*; do
       find $p -path '*/bin/*' -type f -exec chmod 755 {} +
+      find $p -path '*/systemd/*-generators/*' -type f -exec chmod 755 {} +
       find $p/DEBIAN -type f ! -name control -exec chmod 755 {} +
       if [ -d $p/usr/lib/mesale ]; then find $p/usr/lib/mesale -maxdepth 1 -type f -exec chmod 755 {} +; fi
       if [ -d $p/etc/sudoers.d ]; then chmod 440 $p/etc/sudoers.d/*; fi
       if [ -d $p/etc ]; then (cd $p && find etc -type f | LC_ALL=C sort | sed 's|^|/|') >$p/DEBIAN/conffiles; fi
       printf '%s' "$sources" | awk -v p="''${p##*/}" '$1 == p { print "X-Mesale-Source: " $2 }' >>$p/DEBIAN/control
-      for s in $p/usr/bin/* $p/usr/lib/mesale/* $p/DEBIAN/p*; do
+      for s in $p/usr/bin/* $p/usr/lib/mesale/* $p/usr/lib/systemd/*-generators/* $p/DEBIAN/p*; do
         if [ -f $s ] && head -1 $s | grep -q 'sh$'; then shellcheck -S error -e SC1091 $s; fi
       done
       dpkg-deb --root-owner-group -Zxz -z1 -b $p $out/''${p##*/}_all.deb
