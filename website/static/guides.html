@@ -9,17 +9,27 @@
 <link rel="icon" href="img/mesale-logo.svg">
 <link rel="stylesheet" href="style.css">
 <style>
-  .hero.guide { padding-block: 128px 64px; }
-  main.guide-body { display: block; max-width: 808px; padding-block: 24px 96px; }
-  .guide-body .steps { margin: 16px 0; }
-  .guide-body section { padding-block: 40px 8px; scroll-margin-top: 80px; }
-  .guide-body h2 { margin-bottom: 12px; }
-  .guide-body pre { margin: 12px 0 20px; padding: 14px 16px; overflow-x: auto; border-radius: 12px;
-    background: rgba(20, 40, 70, .9); color: #eef5ff; font: 14px/1.6 ui-monospace, monospace; }
+  .hero.guide { padding-block: 104px 32px; }
+  main.guide-body { display: block; max-width: 808px; padding-block: 8px 72px; }
+  .guide-body section { padding-block: 28px 4px; scroll-margin-top: 80px; }
+  .guide-body h2 { margin-bottom: 8px; }
+  .guide-body h3.sub { margin: 18px 0 6px; font-size: 1.05rem; }
+  .guide-body p { margin: 6px 0; }
+  .guide-body .steps { margin: 12px 0; }
+  .guide-body pre { margin: 8px 0 12px; padding: 10px 14px; overflow-x: auto; border-radius: 10px;
+    background: rgba(20, 40, 70, .9); color: #eef5ff; font: 13.5px/1.55 ui-monospace, monospace; }
   .guide-body pre code { background: none; padding: 0; color: inherit; }
-  .guide-body ol.plain, .guide-body ul.plain { padding-left: 1.3em; }
-  .guide-body ol.plain li, .guide-body ul.plain li { margin: 6px 0; }
-  .toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .guide-body ol.plain, .guide-body ul.plain { padding-left: 1.3em; margin: 6px 0; }
+  .guide-body ol.plain li, .guide-body ul.plain li { margin: 4px 0; }
+  .guide-body details { margin: 6px 0; }
+  .guide-body details p { margin: 6px 0 4px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .cmds { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1px; margin: 8px 0 12px;
+    border-radius: 10px; overflow: hidden; background: var(--line); font-size: 14px; }
+  .cmds > * { margin: 0; padding: 7px 12px; background: var(--white); }
+  .cmds code { font: 13px/1.5 ui-monospace, monospace; word-break: break-word; }
+  .note { padding: 8px 12px; border-left: 3px solid var(--sky); border-radius: 6px; background: var(--mist); }
+  @media (max-width: 560px) { .cmds { grid-template-columns: 1fr; } .cmds > span { padding-top: 0; } }
 </style>
 </head>
 <body data-look="day">
@@ -37,12 +47,13 @@
     <div class="pitch">
       <p class="badge"><span class="star" aria-hidden="true">✦</span> Guides</p>
       <h1>Step by step</h1>
-      <p class="lead">Secure Boot, the Mesale kernel and Android apps, and what to do when something goes wrong.</p>
+      <p class="lead">Secure Boot, the Mesale kernel, Android apps, and what to do when something goes wrong.</p>
       <p class="toc">
         <a class="button quiet small" href="#secure-boot">Secure Boot</a>
         <a class="button quiet small" href="#enable-secure-boot">Turn Secure Boot on</a>
         <a class="button quiet small" href="#kernel">Mesale kernel</a>
         <a class="button quiet small" href="#android">Android apps</a>
+        <a class="button quiet small" href="#android-use">Using Android</a>
         <a class="button quiet small" href="#problems">Problems</a>
       </p>
     </div>
@@ -109,17 +120,46 @@ mokutil --test-key /var/lib/dkms/mok.pub</code></pre></li>
   <section id="android">
     <p class="eyebrow">Android</p>
     <h2>Android apps with Droidloom</h2>
-    <p><a href="https://github.com/denialwm/droidloom">Droidloom</a> runs Android apps in their own desktop windows. It needs the Mesale kernel.</p>
+    <p><a href="https://github.com/denialwm/droidloom">Droidloom</a> runs Android apps in their own desktop windows, next to your other apps. It needs the current <a href="#kernel">Mesale kernel</a>: Android uses its binderfs and <code>/proc/config.gz</code>.</p>
     <ol class="plain">
-      <li>Install the <a href="#kernel">Mesale kernel</a> and restart.</li>
-      <li>Install Droidloom. It downloads about 1 GB.
-<pre><code>mesale-feature add droidloom</code></pre></li>
-      <li>Want the Play Store? Add it <b>before</b> the first start:
-<pre><code>mesale-feature add droidloom-gapps</code></pre></li>
+      <li>Install the <a href="#kernel">Mesale kernel</a>, restart, and check that both are there:
+<pre><code>grep binder /proc/filesystems &amp;&amp; ls /proc/config.gz</code></pre></li>
+      <li>Install Droidloom, or Droidloom with the Play Store. Each downloads about 1 GB; the Play Store adds about 500 MB.
+<pre><code>mesale-feature add droidloom          # Android only
+mesale-feature add droidloom-gapps    # Android with the Play Store</code></pre></li>
       <li>Start Android. The first start asks for your password once and takes a few minutes.
 <pre><code>droidloomctl start</code></pre></li>
     </ol>
-    <p>To update Droidloom, run <code>mesale-feature add droidloom</code> again. If something does not work, <code>droidloom-doctor</code> says what is missing.</p>
+    <p class="note">The Play Store must be there <b>before Android starts for the first time</b>. To add it later, see <a href="#play-store-later">below</a>.</p>
+  </section>
+
+  <section id="android-use">
+    <p class="eyebrow">Android</p>
+    <h2>Using Android</h2>
+    <p>There is no Android home screen: your desktop is the launcher. Every installed app appears in the app menu (<kbd>Super</kbd>+<kbd>Space</kbd>) with its own icon and opens in its own window. Notifications and the clipboard are shared with the desktop.</p>
+    <div class="cmds">
+      <code>droidloomctl start</code><span>Start Android. Apps do not start it by themselves.</span>
+      <code>droidloomctl stop</code><span>Stop Android and close its windows.</span>
+      <code>systemctl --user enable droidloom.service</code><span>Start Android when you log in.</span>
+      <code>droidloomctl install ~/Downloads/app.apk</code><span>Install an APK. No password needed.</span>
+      <code>droidloomctl applications</code><span>List installed apps.</span>
+      <code>droidloomctl launch com.android.vending</code><span>Open an app by package name: here the Play Store.</span>
+      <code>droidloomctl dpi 160</code><span>Smaller or larger text and icons. Kept.</span>
+      <code>adb -s device:droidloom shell</code><span>Android shell. ADB connects by itself.</span>
+      <code>droidloomctl backup ~/android.tar.zst</code><span>Back up apps, data and accounts.</span>
+      <code>sudo droidloomctl restore ~/android.tar.zst</code><span>Restore a backup.</span>
+    </div>
+    <h3 class="sub">APK files</h3>
+    <p>Only a single <code>.apk</code> works. <code>.apks</code>, <code>.xapk</code> and <code>.apkm</code> bundles do not, even renamed. x86_64 apps and apps without native code work best; ARM64 apps are experimental, ARM32 apps are not supported. Download APKs only from publishers you trust.</p>
+    <h3 class="sub" id="play-store-later">Adding the Play Store later</h3>
+    <p>Google apps only take effect in Android storage that has never started. Move the current storage aside (it is kept, not deleted), add them, and start again:</p>
+<pre><code>droidloomctl stop
+sudo mv /var/lib/droidloom/users/$(id -u)/data /var/lib/droidloom/users/$(id -u)/data.before-gapps
+mesale-feature add droidloom-gapps
+droidloomctl start</code></pre>
+    <p>Sign in with <code>droidloomctl launch com.android.vending</code>. Some apps, such as banking and streaming apps, check Play Integrity and may refuse to run or not show up in the store.</p>
+    <h3 class="sub">Updating and removing</h3>
+    <p>Update with <code>mesale-feature add droidloom</code> again; Android data stays. <code>mesale-feature remove droidloom</code> removes it and also keeps the data, in <code>/var/lib/droidloom</code>.</p>
   </section>
 
   <section id="problems" class="faq">
@@ -133,6 +173,20 @@ mokutil --test-key /var/lib/dkms/mok.pub</code></pre></li>
       <p>Its key is not confirmed: <code>mokutil --test-key /var/lib/dkms/mok.pub</code> says <i>is not enrolled</i>. Queue it with <code>sudo mokutil --import /var/lib/dkms/mok.pub</code>, password <code>mesale</code>, restart and confirm it.</p></details>
     <details><summary>Droidloom says “Android stopped before it was ready”</summary>
       <p>The running kernel has no Android support. <code>uname -r</code> should end in <code>-mesale</code> and <code>grep binder /proc/filesystems</code> should print a line. If not, install the <a href="#kernel">Mesale kernel</a> and restart. <code>droidloom-doctor</code> shows anything else that is missing.</p></details>
+    <details><summary>Droidloom says “Android looks stuck”, and the runtime keeps restarting</summary>
+      <p>Android's <code>system_server</code> starts and stops again every few seconds. Most often the kernel has no <code>/proc/config.gz</code>, which Android reads at boot: <code>ls /proc/config.gz</code> should show the file. If not, update the <a href="#kernel">Mesale kernel</a> with your normal system update and restart. Otherwise, get Android's crash log while it is restarting, as below.</p></details>
+    <details><summary>Getting Droidloom's logs</summary>
+      <p>Run these while Android is restarting, when no other <code>droidloomctl</code> command is running; otherwise they wait for it.</p>
+<pre><code>droidloomctl crashes -n 200 &gt; crashes.txt 2&gt;&amp;1
+sudo journalctl -b -u droidloomd.service -n 200 --no-pager &gt; droidloomd.txt
+journalctl --user -b -u droidloom.service -n 100 --no-pager &gt; droidloom.txt</code></pre>
+      <p>If <code>droidloomctl crashes</code> keeps waiting, use ADB instead: <code>adb connect 10.177.0.2:5555</code>, then <code>adb -s 10.177.0.2:5555 logcat -d -b crash</code>. The system log needs <code>sudo</code>; without it, it shows <i>No entries</i>.</p></details>
+    <details><summary>“start failed” after moving Android's storage aside</summary>
+      <p>Droidloom creates the storage folder during setup. Run setup again, then start:</p>
+<pre><code>sudo /usr/lib/droidloom/droidloom-package-helper after-install
+droidloomctl start</code></pre></details>
+    <details><summary>The Play Store is missing</summary>
+      <p>Android had already started before Google apps were added. Follow <a href="#play-store-later">Adding the Play Store later</a>.</p></details>
     <details><summary>Still stuck?</summary>
       <p><a href="https://github.com/mesflit/mesaleos/issues">Report a problem</a> with what you ran and what it printed.</p></details>
   </section>

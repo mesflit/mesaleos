@@ -9,9 +9,10 @@ BIN=droidloomctl
 # Adding it again updates Droidloom.
 prepare() {
   if [ -d /run/systemd/system ] && [ "${MESALE_INSTALL:-0}" = 0 ]; then
-    # Android needs binderfs, which Debian's kernel does not have: check before 1 GB.
-    if ! grep -qw binder /proc/filesystems; then
-      echo "Droidloom needs binderfs: run mesale-feature add mesale-kernel, restart, then add droidloom again." >&2
+    # Android needs binderfs and /proc/config.gz, which Debian's kernel does not have:
+    # check before 1 GB. Without /proc/config.gz system_server aborts in a boot loop.
+    if ! grep -qw binder /proc/filesystems || [ ! -e /proc/config.gz ]; then
+      echo "Droidloom needs the current Mesale kernel: run mesale-feature add mesale-kernel, restart, then add droidloom again." >&2
       return 1
     fi
     "${APT[@]}" update
