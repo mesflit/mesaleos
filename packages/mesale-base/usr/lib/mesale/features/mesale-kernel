@@ -1,0 +1,19 @@
+GROUP=drivers
+NAME="Mesale kernel"
+DESC="Debian's kernel with Android binderfs, needed by Droidloom; restart after"
+NET=1
+PKGS="linux-image-mesale linux-headers-mesale"
+# Built from Debian's kernel by github.com/mesflit/linux, signed with the Mesale OS key.
+# Debian's kernel stays installed, under GRUB's Advanced options.
+prepare() {
+  printf 'Types: deb\nURIs: https://github.com/mesflit/linux/releases/download/apt/\nSuites: ./\nSigned-By: /usr/share/keyrings/mesale-archive.asc\n' \
+    >/etc/apt/sources.list.d/mesale-linux.sources
+  "${APT[@]}" update
+  # An unsigned kernel would not start with Secure Boot on, and GRUB starts it by default.
+  if mokutil --sb-state 2>/dev/null | grep -q enabled &&
+    ! apt-cache show linux-image-mesale 2>/dev/null | grep -qx 'X-Mesale-Signed: yes'; then
+    echo "Secure Boot is on and this Mesale kernel is not signed yet; turn Secure Boot off to use it." >&2
+    return 1
+  fi
+}
+after() { echo "Restart to start the Mesale kernel."; }

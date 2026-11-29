@@ -9,6 +9,11 @@ BIN=droidloomctl
 # Adding it again updates Droidloom.
 prepare() {
   if [ -d /run/systemd/system ] && [ "${MESALE_INSTALL:-0}" = 0 ]; then
+    # Android needs binderfs, which Debian's kernel does not have: check before 1 GB.
+    if ! grep -qw binder /proc/filesystems; then
+      echo "Droidloom needs binderfs: run mesale-feature add mesale-kernel, restart, then add droidloom again." >&2
+      return 1
+    fi
     "${APT[@]}" update
     /usr/lib/mesale/droidloom install droidloom-runtime
   else
