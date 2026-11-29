@@ -1,0 +1,163 @@
+#!/bin/bash
+# Usage: droidloom install <package>...
+# Droidloom (github.com/denialwm/droidloom) publishes pacman packages only. This takes them
+# from its repository, checks each archive against the repository's SHA-256, turns it into
+# a .deb with Debian dependencies and the same lifecycle steps as its pacman hooks, and
+# installs it with apt. Packages already at the repository's version are left alone,
+# so running it again updates Droidloom. Called by the droidloom features.
+set -euo pipefail
+
+case "$(dpkg --print-architecture)" in
+  amd64) ARCH=x86_64 DEB_ARCH=amd64 ;;
+  arm64) ARCH=aarch64 DEB_ARCH=arm64 ;;
+  *) echo "Droidloom needs an x86_64 or aarch64 system." >&2; exit 1 ;;
+esac
+REPO=https://denialwm.github.io/droidloom/$ARCH
+ARCHIVES=https://github.com/denialwm/droidloom/releases/download/packages
+HELPER=/usr/lib/droidloom/droidloom-package-helper
+WORK=/var/cache/mesale/droidloom
+APT=(apt-get -y -o DPkg::Lock::Timeout=300 -o Dpkg::Options::=--force-confold)
+CURL=(curl -fL --retry 3 --proto "=https")
+
+# What the Arch dependencies of droidloom-runtime are called on Debian.
+RUNTIME_DEPENDS="libc6 (>= 2.39), libgcc-s1, libgbm1, libdrm2, libwayland-client0,
+ libxkbcommon0, libpipewire-0.3-0t64 | libpipewire-0.3-0, pipewire, systemd, polkitd, pkexec,
+ util-linux, e2fsprogs, iproute2, nftables, iptables, libvulkan1, tar, zstd, kmod"
+# android-tools on Arch; installed with Droidloom where the Debian release has it.
+EXTRA=adb
+
+[ "$(id -u)" -eq 0 ] || { echo "Run as root (mesale-feature add droidloom)." >&2; exit 1; }
+[ "${1:-}" = install ] && [ $# -gt 1 ] || { sed -n 2p "$0" >&2; exit 1; }
+shift
+
+# One field of a pacman repository entry, one value per line.
+field() { awk -v k="%$2%" '$0 == k { on = 1; next } on && $0 == "" { exit } on' "$WORK/db/$1"/desc; }
+entry() {
+  local d
+  for d in "$WORK"/db/"$1"-*/; do
+    [ -f "$d/desc" ] && [ "$(field "$(basename "$d")" NAME)" = "$1" ] && basename "$d" && return
+  done
+  return 1
+}
+
+rm -rf "$WORK"
+mkdir -p "$WORK/db"
+trap 'rm -rf "$WORK"' EXIT
+"${CURL[@]}" -sS -o "$WORK/droidloom.db" "$REPO/droidloom.db"
+tar -xf "$WORK/droidloom.db" -C "$WORK/db"
+
+# The requested packages and the Droidloom packages they need, dependencies first.
+order=()
+visit() {
+  local e d
+  [[ " ${order[*]} " == *" $1 "* ]] && return
+  e=$(entry "$1") || { echo "Droidloom has no package named $1." >&2; exit 1; }
+  for d in $(field "$e" DEPENDS); do
+    d=${d%%[<>=]*}
+    entry "$d" >/dev/null && visit "$d"
+  done
+  order+=("$1")
+}
+for p in "$@"; do visit "$p"; done
+
+installed() { dpkg-query -W -f='${db:Status-Status} ${Version}' "$1" 2>/dev/null | awk '$1 == "installed" { print $2 }'; }
+
+need=0
+for p in "${order[@]}"; do
+  [ "$(installed "$p")" = "$(field "$(entry "$p")" VERSION)" ] || need=$((need + $(field "$(entry "$p")" ISIZE)))
+done
+if [ "$need" = 0 ]; then echo "Droidloom is up to date."; exit 0; fi
+# Each package is downloaded, unpacked and turned into a .deb before it is installed.
+free=$(($(df --output=avail -B1 "$WORK" | tail -1)))
+if [ "$free" -lt $((need * 3 + (1 << 30))) ]; then
+  echo "Droidloom needs about $((need * 3 / (1 << 30) + 1)) GiB free in /var; there is $((free / (1 << 30))) GiB." >&2
+  exit 1
+fi
+
+# The same steps as Droidloom's pacman hooks, as dpkg maintainer scripts.
+scripts() {
+  local dir=$1 name=$2 helper="[ -x $HELPER ] && $HELPER"
+  case "$name" in
+    droidloom-gapps) printf '#!/bin/sh\nset -e\ncase "$1" in install|upgrade) %s before-upgrade ;; esac\nexit 0\n' "$helper" >"$dir/preinst"
+      printf '#!/bin/sh\nset -e\n[ "$1" = remove ] && %s before-upgrade\nexit 0\n' "$helper" >"$dir/prerm" ;;
+    *) printf '#!/bin/sh\nset -e\n[ "$1" = upgrade ] && %s before-upgrade\nexit 0\n' "$helper" >"$dir/preinst" ;;
+  esac
+  [ "$name" = droidloom-runtime ] &&
+    printf '#!/bin/sh\nset -e\n[ "$1" = remove ] && %s before-remove\nexit 0\n' "$helper" >"$dir/prerm"
+  # Pacman runs after-install once per transaction; dpkg configures the runtime and
+  # Google apps last, so they run it. Like the pacman hook, a failure is only reported.
+  case "$name" in droidloom-runtime | droidloom-gapps)
+    cat >"$dir/postinst" <<EOF
+#!/bin/sh
+set -e
+[ "\$1" = configure ] || exit 0
+if [ -d /run/systemd/system ]; then
+  modprobe binder_linux 2>/dev/null || echo "droidloom: could not load binder_linux; Android needs binderfs." >&2
+  systemctl daemon-reload || true
+fi
+[ ! -x $HELPER ] || $HELPER after-install || echo "droidloom: package configuration failed; run: sudo $HELPER after-install" >&2
+exit 0
+EOF
+    ;;
+  esac
+  chmod 755 "$dir"/preinst "$dir"/prerm "$dir"/postinst 2>/dev/null || true
+}
+
+debs=()
+for p in "${order[@]}"; do
+  e=$(entry "$p")
+  version=$(field "$e" VERSION)
+  [ "$(installed "$p")" = "$version" ] && continue
+  file=$(field "$e" FILENAME)
+  echo "Downloading $file"
+  "${CURL[@]}" -o "$WORK/$file" "$ARCHIVES/$file" || "${CURL[@]}" -o "$WORK/$file" "$REPO/$file"
+  echo "$(field "$e" SHA256SUM)  $WORK/$file" | sha256sum -c --quiet - ||
+    { echo "$file does not match the Droidloom repository; nothing was installed." >&2; exit 1; }
+
+  root=$WORK/root-$p
+  mkdir -p "$root/DEBIAN"
+  tar --zstd -xpf "$WORK/$file" -C "$root" --numeric-owner \
+    --exclude=.PKGINFO --exclude=.MTREE --exclude=.BUILDINFO --exclude=.INSTALL
+  rm -f "$WORK/$file"
+  rm -rf "$root/usr/share/libalpm"
+
+  depends=()
+  for d in $(field "$e" DEPENDS); do
+    n=${d%%[<>=]*}
+    entry "$n" >/dev/null || continue
+    if [[ $d == *=* ]]; then depends+=("$n (= ${d#*=})"); else depends+=("$n"); fi
+  done
+  if [ "$p" = droidloom-runtime ]; then
+    depends+=("$RUNTIME_DEPENDS")
+    # Android's Binder comes from the Debian kernel's binder_linux module.
+    mkdir -p "$root/usr/lib/modules-load.d"
+    echo binder_linux >"$root/usr/lib/modules-load.d/droidloom.conf"
+  fi
+  {
+    echo "Package: $p"
+    echo "Version: $version"
+    echo "Architecture: $DEB_ARCH"
+    echo "Maintainer: Droidloom, repackaged by Mesale OS <mesale@localhost>"
+    echo "Installed-Size: $(du -sk --exclude=DEBIAN "$root" | cut -f1)"
+    echo "Section: misc"
+    echo "Priority: optional"
+    if [ ${#depends[@]} -gt 0 ]; then
+      line=$(printf '%s, ' "${depends[@]}")
+      echo "Depends: $(echo ${line%, })" # unquoted: one line, single spaces
+    fi
+    echo "Homepage: https://github.com/denialwm/droidloom"
+    echo "Description: $(field "$e" DESC)"
+    echo " Converted from the Droidloom pacman package $file."
+  } >"$root/DEBIAN/control"
+  scripts "$root/DEBIAN" "$p"
+
+  echo "Building $p $version"
+  dpkg-deb --root-owner-group -Znone -b "$root" "$WORK/$p.deb" >/dev/null
+  rm -rf "$root"
+  debs+=("$WORK/$p.deb")
+done
+
+extra=()
+for x in $EXTRA; do apt-cache show "$x" >/dev/null 2>&1 && extra+=("$x"); done
+"${APT[@]}" install --no-install-recommends "${debs[@]}" "${extra[@]}"
+echo "Droidloom is installed. Run droidloomctl start as your ordinary desktop user."

@@ -1,0 +1,18 @@
+GROUP=more
+NAME="Droidloom Google apps"
+DESC="Play Store and Play services for Droidloom; adds Droidloom too"
+NET=1
+PKGS="droidloom-gapps"
+# Google apps must be there before Android first starts. See the Droidloom guide to
+# add them to an Android that already started: droidloom-gapps says so when it installs.
+prepare() {
+  if [ -d /run/systemd/system ] && [ "${MESALE_INSTALL:-0}" = 0 ]; then
+    "${APT[@]}" update
+    /usr/lib/mesale/droidloom install droidloom-gapps
+  else
+    mkdir -p /var/lib/mesale
+    echo droidloom-gapps >>/var/lib/mesale/pending
+    systemctl enable mesale-pending.service 2>/dev/null || true
+    PKGS=""
+  fi
+}

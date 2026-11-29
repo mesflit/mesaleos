@@ -1,0 +1,20 @@
+GROUP=more
+NAME="Droidloom"
+DESC="Android apps in their own desktop windows; run droidloomctl start"
+NET=1
+PKGS="droidloom-runtime droidloom-image droidloom-base"
+BIN=droidloomctl
+# Droidloom ships pacman packages only; /usr/lib/mesale/droidloom turns them into .debs.
+# About 1 GB to download: from the installer it is queued for first boot.
+# Adding it again updates Droidloom.
+prepare() {
+  if [ -d /run/systemd/system ] && [ "${MESALE_INSTALL:-0}" = 0 ]; then
+    "${APT[@]}" update
+    /usr/lib/mesale/droidloom install droidloom-runtime
+  else
+    mkdir -p /var/lib/mesale
+    echo droidloom >>/var/lib/mesale/pending
+    systemctl enable mesale-pending.service 2>/dev/null || true
+    PKGS=""
+  fi
+}
