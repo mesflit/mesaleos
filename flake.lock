@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796146804,
-        "narHash": "sha256-GRyAh2SiABXJblLHf4GV0qrzbROOKBQPhRRzU0z3pEs=",
+        "lastModified": 1796146916,
+        "narHash": "sha256-2R+B/RlLrNIRJ7JA6zBciG/5tjZLVBAKlWyU62+SAqU=",
         "owner": "mesflit",
         "repo": "mesale-dpi",
-        "rev": "b869315bbf2737431d4df83edd100a4fda1163c6",
+        "rev": "409b6703bcfcae2e506157855884b8f1c29639ba",
         "type": "github"
       },
       "original": {
