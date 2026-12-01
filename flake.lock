@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "dpi": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796146804,
+        "narHash": "sha256-GRyAh2SiABXJblLHf4GV0qrzbROOKBQPhRRzU0z3pEs=",
+        "owner": "mesflit",
+        "repo": "mesale-dpi",
+        "rev": "b869315bbf2737431d4df83edd100a4fda1163c6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mesflit",
+        "repo": "mesale-dpi",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795370043,
@@ -38,6 +58,7 @@
     },
     "root": {
       "inputs": {
+        "dpi": "dpi",
         "nixpkgs": "nixpkgs",
         "play": "play"
       }

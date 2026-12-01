@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+  mesale-dpi install || echo "mesale-dpi: setup failed; run: sudo mesale-dpi install" >&2
+fi

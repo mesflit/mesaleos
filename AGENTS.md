@@ -22,6 +22,7 @@ Rules for people and coding agents.
 | Change the command bar | `packages/mesale-desktop/usr/share/gnome-shell/extensions/mesale-shell@mesale/`: results in `search/`, text parsing in `parse.js`, shared styles in `stylesheet.css`; tests in `tests/commandbar/` |
 | Change Mesale Center | `packages/mesale-desktop/usr/lib/mesale/center/` |
 | Change Mesale Play (game library) | Its own repository, [mesflit/mesale-play](https://github.com/mesflit/mesale-play). Here only `packages/mesale-play/DEBIAN/control`; take a new version with `nix flake update play` |
+| Change Unblock (encrypted DNS, DPI bypass) | Its own repository, [mesflit/mesale-dpi](https://github.com/mesflit/mesale-dpi). Here only `packages/mesale-dpi/DEBIAN/`; take a new version with `nix flake update dpi` |
 | Add or change a guide (Secure Boot, kernel, Android, problems) | `website/static/guides.html` |
 | Change the installer | `packages/mesale-live/etc/calamares/` and `usr/lib/calamares/modules/mesale/` |
 | Change what is on the ISO | `config/packages.sh` |

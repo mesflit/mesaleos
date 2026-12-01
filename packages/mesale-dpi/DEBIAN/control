@@ -1,0 +1,10 @@
+Package: mesale-dpi
+Version: @BUILD@
+Architecture: all
+Maintainer: Mesale OS <mesale@localhost>
+Section: net
+Priority: optional
+Depends: systemd-resolved, network-manager, nftables, adduser, pkexec, python3, python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1
+Description: Mesale Unblock: encrypted DNS and DPI bypass for blocked sites
+ DNS over TLS past the ISP's DNS block pages, and zapret's DPI bypass,
+ used only for sites that are blocked. Comes from mesflit/mesale-dpi.

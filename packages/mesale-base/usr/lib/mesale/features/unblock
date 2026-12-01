@@ -1,0 +1,5 @@
+GROUP=more
+NAME="Unblock"
+DESC="Encrypted DNS and DPI bypass for sites your ISP blocks"
+NET=1
+PKGS="mesale-dpi"

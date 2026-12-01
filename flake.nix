@@ -7,9 +7,19 @@
     url = "github:mesflit/mesale-play";
     inputs.nixpkgs.follows = "nixpkgs";
   };
+  # Unblock (encrypted DNS and DPI bypass) also lives in its own repository
+  inputs.dpi = {
+    url = "github:mesflit/mesale-dpi";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
 
   outputs =
-    { self, nixpkgs, play }:
+    {
+      self,
+      nixpkgs,
+      play,
+      dpi,
+    }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -19,6 +29,7 @@
       debs = pkgs.callPackage ./nix/debs.nix {
         inherit artwork;
         play = play.packages.${system}.tree;
+        dpi = dpi.packages.${system}.tree;
         buildId = self.lastModifiedDate or "19700101000000";
       };
       website = pkgs.callPackage ./nix/website.nix { inherit artwork; };
