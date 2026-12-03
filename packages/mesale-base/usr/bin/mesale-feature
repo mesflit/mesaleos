@@ -54,8 +54,11 @@ add() {
   [ "$NET" = 0 ] || "${APT[@]}" update
   if [ -n "$PKGS" ]; then
     # Offline features install from the image; once removed, they come from the network.
-    "${APT[@]}" install --no-install-recommends $PKGS ||
-      { [ "$NET" = 0 ] && "${APT[@]}" update && "${APT[@]}" install --no-install-recommends $PKGS; }
+    # A failed install stops here: errexit does not see a failure inside || and &&.
+    if ! "${APT[@]}" install --no-install-recommends $PKGS; then
+      [ "$NET" = 0 ] || return 1
+      "${APT[@]}" update && "${APT[@]}" install --no-install-recommends $PKGS || return 1
+    fi
   fi
   [ -z "$FLATPAKS" ] || install_flatpaks "$1"
   after
