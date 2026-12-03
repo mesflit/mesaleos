@@ -65,10 +65,21 @@ add() {
   after
 }
 
+# The packages given, less those KEEP depends on (directly or not): they stay installed.
+still_needed() {
+  local needed p
+  needed=$(apt-cache depends --installed --recurse --no-recommends --no-suggests --no-conflicts \
+    --no-breaks --no-replaces --no-enhances $KEEP 2>/dev/null | grep -v '^ ' | sed 's/:.*//')
+  for p in "$@"; do
+    if grep -qx -- "$p" <<<"$needed"; then echo "Keeping $p: needed by $KEEP" >&2; else printf '%s ' "$p"; fi
+  done
+}
+
 remove() {
   load "$1"
   before_remove || return 1
   [ -z "$FLATPAKS" ] || flatpak uninstall -y --noninteractive --system $FLATPAKS || true
+  [ -z "$KEEP" ] || PKGS=$(still_needed $PKGS)
   # pkg+ keeps a package: apt stops instead of removing it along with PKGS
   [ -z "$PKGS" ] || "${APT[@]}" purge --autoremove $PKGS ${KEEP:+$(printf '%s+ ' $KEEP)}
 }
