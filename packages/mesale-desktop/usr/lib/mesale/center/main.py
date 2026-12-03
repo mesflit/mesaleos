@@ -10,6 +10,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, Gtk  # noqa: E402
 
+import hyprland  # noqa: E402
 import nitro  # noqa: E402
 from desktop import DesktopPage  # noqa: E402
 from features import FeaturesPage  # noqa: E402
@@ -24,6 +25,13 @@ CSS = """
 """ + "".join(f".accent-{name} {{ background: {color}; }}" for name, color in ACCENTS.items())
 
 
+def desktop_page():
+    """GNOME's bar and shell settings, or Hyprland's in that session."""
+    if hyprland.running():
+        return hyprland.HyprlandPage()
+    return DesktopPage()
+
+
 class Window(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="Mesale Center", default_width=780, default_height=680)
@@ -31,7 +39,7 @@ class Window(Adw.ApplicationWindow):
         toasts = Adw.ToastOverlay(child=self.stack)
         pages = [
             (LookPage(), "Look", "applications-graphics-symbolic"),
-            (DesktopPage(), "Desktop", "preferences-desktop-symbolic"),
+            (desktop_page(), "Desktop", "preferences-desktop-symbolic"),
             (FeaturesPage(toasts), "Features", "application-x-addon-symbolic"),
             (SystemPage(), "System", "computer-symbolic"),
         ]

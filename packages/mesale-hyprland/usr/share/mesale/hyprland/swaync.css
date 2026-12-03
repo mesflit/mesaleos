@@ -1,0 +1,17 @@
+/* Same glass as the bar. Hyprland blurs both windows (layer rule mesale-glass). */
+* { font-family: "Inter", sans-serif; color: @FG@; }
+.control-center { background: @POPUP_BG@; border: 1px solid @EDGE@; border-radius: 22px; padding: 6px; }
+.notification-row { outline: none; background: transparent; }
+.notification-row .notification-background { padding: 6px; }
+.notification-row .notification-background .notification {
+  background: @POPUP_BG@; border: 1px solid @EDGE@; border-radius: 18px; padding: 6px;
+}
+.control-center .notification-row .notification-background .notification { background: alpha(@FG@, 0.05); }
+.notification .summary { font-weight: 600; }
+.notification .body, .notification .time { color: @MUTED@; }
+.close-button { background: alpha(@FG@, 0.1); border-radius: 999px; border: none; }
+.widget-title > button, .notification-action, .notification-default-action { border-radius: 12px; border: none; background: alpha(@FG@, 0.08); }
+.widget-title > button:hover, .notification-default-action:hover { background: alpha(@ACCENT@, 0.25); }
+.widget-dnd > switch { border-radius: 999px; background: alpha(@FG@, 0.15); }
+.widget-dnd > switch:checked { background: @ACCENT@; }
+.widget-mpris .widget-mpris-player { background: alpha(@FG@, 0.05); border-radius: 16px; }

@@ -1,0 +1,8 @@
+GROUP=more
+NAME="Hyprland"
+DESC="Tiling desktop in Mesale's look; pick Mesale Hyprland at login, set it up in Mesale Center"
+NET=1
+PKGS="mesale-hyprland"
+BIN=Hyprland
+# Screen layout tool for Mesale Center; optional, so a missing package does not stop the feature
+after() { apt-get -y -o DPkg::Lock::Timeout=300 install --no-install-recommends nwg-displays 2>/dev/null || true; }

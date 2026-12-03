@@ -1,4 +1,5 @@
 """Version information and updates."""
+import os
 import platform
 import subprocess
 
@@ -8,7 +9,11 @@ TERMINAL_UPDATE = ["ptyxis", "--new-window", "--", "bash", "-c", "sudo apt updat
 
 
 def versions():
-    shell = subprocess.run(["gnome-shell", "--version"], capture_output=True, text=True).stdout.strip()
+    desktop = ["Hyprland", "--version"] if os.environ.get("HYPRLAND_INSTANCE_SIGNATURE") else ["gnome-shell", "--version"]
+    try:
+        shell = subprocess.run(desktop, capture_output=True, text=True).stdout.strip().splitlines()[0]
+    except (OSError, IndexError):
+        shell = ""
     with open("/etc/debian_version") as file:
         debian = file.read().strip()
     return {"Mesale OS": platform.freedesktop_os_release().get("VERSION", ""), "Debian": debian,

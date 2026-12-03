@@ -32,6 +32,8 @@
     for f in $(find . -name '*.py') packages/mesale-live/usr/lib/mesale/installer-options; do
       python3 -c 'import ast, sys; ast.parse(open(sys.argv[1]).read())' "$f"
     done
+    # The Hyprland session's configuration, for every Hyprland version it supports
+    python3 tests/hyprland/generate.py
     touch $out
   '';
 }

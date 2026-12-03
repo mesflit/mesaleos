@@ -1,0 +1,11 @@
+Package: mesale-hyprland
+Version: @BUILD@
+Architecture: all
+Maintainer: Mesale OS <mesale@localhost>
+Section: misc
+Priority: optional
+Depends: mesale-desktop, hyprland, xdg-desktop-portal-hyprland, xdg-desktop-portal-gtk, waybar, sway-notification-center, fuzzel, foot, swaybg, hyprlock, hypridle, grim, slurp, wl-clipboard, cliphist, brightnessctl, playerctl, wireplumber, libnotify-bin, xdg-user-dirs, pavucontrol, blueman, network-manager-gnome, hyprpolkitagent | mate-polkit, python3-gi
+Description: Mesale OS on Hyprland
+ A second session for the login screen: the Hyprland tiling compositor in Mesale's look,
+ with a floating glass bar (Waybar), notifications (SwayNC), a launcher (fuzzel) and a
+ terminal (foot). Mesale Center sets it up.

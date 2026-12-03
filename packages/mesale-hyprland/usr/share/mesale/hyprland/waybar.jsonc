@@ -1,0 +1,32 @@
+// Mesale's one floating bottom bar. Generated from /usr/share/mesale/hyprland/waybar.jsonc.
+{
+  "layer": "top",
+  "position": "bottom",
+  "height": 44,
+  "margin-bottom": 10,
+  "margin-left": 14,
+  "margin-right": 14,
+  "spacing": 4,
+  "modules-left": ["custom/apps", "hyprland/workspaces"],
+  "modules-center": ["wlr/taskbar"],
+  "modules-right": ["tray", "pulseaudio", "network", "bluetooth", "battery", "custom/notifications", "clock", "custom/center", "custom/power"],
+
+  "custom/apps": { "format": "✦", "tooltip-format": "Apps (Super+Space)", "on-click": "fuzzel" },
+  "hyprland/workspaces": { "format": "{id}" },
+  "wlr/taskbar": { "format": "{icon}", "icon-size": 24, "on-click": "activate", "on-click-middle": "close", "tooltip-format": "{title}" },
+  "tray": { "icon-size": 18, "spacing": 8 },
+  "pulseaudio": { "format": "♪ {volume}%", "format-muted": "♪ off", "scroll-step": 5, "on-click": "pavucontrol" },
+  "network": { "format-wifi": "{essid}", "format-ethernet": "Wired", "format-disconnected": "Offline", "tooltip-format": "{ifname} {ipaddr}", "on-click": "nm-connection-editor" },
+  "bluetooth": { "format": "", "format-connected": "BT {num_connections}", "tooltip-format": "{controller_alias}", "on-click": "blueman-manager" },
+  "battery": { "format": "{capacity}%", "format-charging": "⚡ {capacity}%", "states": { "low": 15 } },
+  "custom/notifications": {
+    "exec": "swaync-client -swb", "return-type": "json", "escape": true,
+    "format": "{icon}", "tooltip": false,
+    "format-icons": { "notification": "●", "none": "○", "dnd-notification": "◐", "dnd-none": "◌",
+                      "inhibited-notification": "●", "inhibited-none": "○", "dnd-inhibited-notification": "◐", "dnd-inhibited-none": "◌" },
+    "on-click": "swaync-client -t -sw", "on-click-right": "swaync-client -d -sw"
+  },
+  "clock": { "format": "{:%H:%M}", "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt>{calendar}</tt>" },
+  "custom/center": { "format": "⚙", "tooltip-format": "Mesale Center (Super+I)", "on-click": "mesale-center" },
+  "custom/power": { "format": "⏻", "tooltip-format": "Power (Super+Escape)", "on-click": "/usr/lib/mesale/hyprland-tool power" }
+}

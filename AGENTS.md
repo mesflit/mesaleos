@@ -21,6 +21,7 @@ Rules for people and coding agents.
 | Change desktop defaults | `packages/mesale-desktop/etc/dconf/db/local.d/00-mesale` |
 | Change the command bar | `packages/mesale-desktop/usr/share/gnome-shell/extensions/mesale-shell@mesale/`: results in `search/`, text parsing in `parse.js`, shared styles in `stylesheet.css`; tests in `tests/commandbar/` |
 | Change Mesale Center | `packages/mesale-desktop/usr/lib/mesale/center/` |
+| Change the Hyprland session | `packages/mesale-hyprland/`: the configuration is generated per Hyprland version (hyprlang, rule blocks, Lua) in `usr/lib/mesale/hyprland/hypr.py`, the bar, notifications, launcher and terminal from `usr/share/mesale/hyprland/`; its Mesale Center page is `center/hyprland.py`; tests in `tests/hyprland/` |
 | Change Mesale Play (game library) | Its own repository, [mesflit/mesale-play](https://github.com/mesflit/mesale-play). Here only `packages/mesale-play/DEBIAN/control`; take a new version with `nix flake update play` |
 | Change Unblock (encrypted DNS, DPI bypass) | Its own repository, [mesflit/mesale-dpi](https://github.com/mesflit/mesale-dpi). Here only `packages/mesale-dpi/DEBIAN/`; take a new version with `nix flake update dpi` |
 | Add or change a guide (Secure Boot, kernel, Android, problems) | `website/static/guides.html` |

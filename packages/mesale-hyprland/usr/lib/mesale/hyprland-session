@@ -1,0 +1,14 @@
+#!/bin/sh
+# Start Hyprland with Mesale's configuration, written for the installed Hyprland version.
+# The apps around it (Waybar, SwayNC, fuzzel, foot) find theirs through XDG_CONFIG_DIRS;
+# a user's own ~/.config files still come first.
+export XDG_CURRENT_DESKTOP=Hyprland XDG_SESSION_DESKTOP=Hyprland XDG_SESSION_TYPE=wayland
+config=$(/usr/lib/mesale/hyprland-tool config) || config=""
+export XDG_CONFIG_DIRS="${XDG_RUNTIME_DIR:-/tmp}/mesale/xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
+if [ -z "$config" ]; then
+  exec Hyprland   # Hyprland's own defaults: something is better than a login loop
+elif command -v start-hyprland >/dev/null 2>&1; then
+  exec start-hyprland -- --config "$config"
+else
+  exec Hyprland --config "$config"
+fi

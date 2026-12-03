@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Mesale Hyprland
+Comment=Mesale OS on the Hyprland tiling compositor
+Exec=/usr/lib/mesale/hyprland-session
+Type=Application
+DesktopNames=Hyprland

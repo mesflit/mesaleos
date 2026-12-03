@@ -1,0 +1,20 @@
+/* Glass: Hyprland blurs what is behind the bar (layer rule mesale-glass). */
+* { font-family: "Inter", sans-serif; font-size: 14px; min-height: 0; border: none; }
+window#waybar { background: @BAR_BG@; border: 1px solid @EDGE@; border-radius: 22px; color: @FG@; }
+tooltip { background: @POPUP_BG@; border: 1px solid @EDGE@; border-radius: 14px; color: @FG@; }
+tooltip label { color: @FG@; }
+#custom-apps, #workspaces button, #taskbar button, #tray, #pulseaudio, #network, #bluetooth, #battery,
+#custom-notifications, #clock, #custom-center, #custom-power {
+  padding: 0 10px; margin: 6px 0; border-radius: 14px; background: transparent; color: @FG@;
+}
+#custom-apps { font-size: 18px; color: @ACCENT@; margin-left: 6px; }
+#custom-power { margin-right: 6px; }
+#workspaces button { padding: 0 8px; color: @MUTED@; }
+#workspaces button.active { background: alpha(@ACCENT@, 0.22); color: @FG@; }
+#taskbar button.active { background: alpha(@ACCENT@, 0.22); }
+#custom-apps:hover, #workspaces button:hover, #taskbar button:hover, #pulseaudio:hover, #network:hover,
+#bluetooth:hover, #custom-notifications:hover, #custom-center:hover, #custom-power:hover {
+  background: alpha(@FG@, 0.08); box-shadow: none;
+}
+#battery.low:not(.charging) { color: #e2502a; }
+#clock { font-weight: 600; }

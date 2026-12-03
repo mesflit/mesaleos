@@ -7,13 +7,12 @@ import shutil
 from gi.repository import Adw, Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango
 
 import panel
+from accents import ACCENTS
 from widgets import choice, group, has_key, link, settings, slider, spawn
 
 SHARE = "/usr/share/mesale"
 WALLPAPERS = "/usr/share/backgrounds/mesale"
 MODES = ["light", "dark", "auto"]
-ACCENTS = {"blue": "#3f7de0", "teal": "#1f9aa0", "green": "#2f9e63", "yellow": "#d39b16", "orange": "#e9792f",
-           "red": "#dc3f4e", "pink": "#dd5a96", "purple": "#8b6cf0", "slate": "#6b7585"}
 BLUR = "org.gnome.shell.extensions.blur-my-shell"
 BLUR_PARTS = ["panel", "popup", "overview", "lockscreen", "applications"]
 ICON_FOLDERS = ["/usr/share/icons", os.path.expanduser("~/.local/share/icons"), os.path.expanduser("~/.icons")]
@@ -264,6 +263,8 @@ class LookPage(Adw.PreferencesPage):
     # Blur -------------------------------------------------------------------------
 
     def blur_group(self):
+        if os.environ.get("HYPRLAND_INSTANCE_SIGNATURE"):
+            return None   # Hyprland's blur is on the Desktop page
         main = settings(BLUR)
         if not has_key(main, "pipelines"):
             return None
