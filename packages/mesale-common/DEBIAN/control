@@ -1,0 +1,13 @@
+Package: mesale-common
+Version: @BUILD@
+Architecture: all
+Maintainer: Mesale OS <mesale@localhost>
+Section: misc
+Priority: optional
+Depends: mesale-base, gdm3, gnome-keyring, nautilus, flatpak, gvfs-backends, xdg-user-dirs-gtk, adwaita-icon-theme, bibata-cursor-theme, fonts-inter, fonts-cascadia-code, fonts-noto-core, fonts-noto-color-emoji, fonts-liberation, pipewire-audio, network-manager, power-profiles-daemon, python3-gi, gir1.2-adw-1, gir1.2-gtk-4.0, dconf-cli, pkexec, libglib2.0-bin, plymouth-label, switcheroo-control, gstreamer1.0-plugins-good, bluez, at-spi2-core
+Breaks: mesale-desktop (<< 1.0.20261203160000)
+Replaces: mesale-desktop (<< 1.0.20261203160000)
+Description: Mesale OS desktop, the parts every session shares
+ Mesale Center, the login screen (GDM), fonts, cursor, look defaults and the files,
+ sound, network and Bluetooth services. The GNOME session is mesale-desktop; the
+ Hyprland session is mesale-hyprland.

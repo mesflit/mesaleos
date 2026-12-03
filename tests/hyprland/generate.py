@@ -7,7 +7,7 @@ import sys
 import tempfile
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-sys.path.insert(0, os.path.join(ROOT, "packages/mesale-desktop/usr/lib/mesale/center"))
+sys.path.insert(0, os.path.join(ROOT, "packages/mesale-common/usr/lib/mesale/center"))
 sys.path.insert(0, os.path.join(ROOT, "packages/mesale-hyprland/usr/lib/mesale/hyprland"))
 import hypr  # noqa: E402
 

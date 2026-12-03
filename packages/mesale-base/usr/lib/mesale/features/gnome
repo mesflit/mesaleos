@@ -1,0 +1,15 @@
+GROUP=more
+NAME="GNOME"
+DESC="The GNOME session with Mesale's command bar and panel; remove it to keep only Hyprland"
+NET=1
+PKGS="mesale-desktop gnome-session gnome-control-center ptyxis xdg-desktop-portal-gnome gnome-shell-extension-dash-to-panel gnome-shell-extension-blur-my-shell gnome-shell-extension-tiling-assistant gnome-shell-extension-appindicator"
+BIN=gnome-session
+# The login screen runs on GNOME Shell: it stays, and so does everything sessions share
+KEEP="gdm3 gnome-shell mesale-common"
+before_remove() {
+  dpkg-query -W -f='${db:Status-Status}' mesale-hyprland 2>/dev/null | grep -qx installed ||
+    { echo "GNOME is the only desktop: add Hyprland first" >&2; return 1; }
+  if ps -o user:32= -C gnome-session-binary,gnome-session 2>/dev/null | grep -qv -e '^gdm' -e '^Debian-gdm'; then
+    echo "Log out of GNOME and sign in to Mesale Hyprland first" >&2; return 1
+  fi
+}

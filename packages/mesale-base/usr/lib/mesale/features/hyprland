@@ -4,6 +4,11 @@ DESC="Tiling desktop in Mesale's look; pick Mesale Hyprland at login, set it up 
 NET=1
 PKGS="mesale-hyprland"
 BIN=Hyprland
+KEEP="mesale-common"
+before_remove() {
+  dpkg-query -W -f='${db:Status-Status}' mesale-desktop 2>/dev/null | grep -qx installed ||
+    { echo "Hyprland is the only desktop: add GNOME first" >&2; return 1; }
+}
 # Optional extras, so a missing package does not stop the feature: the screen layout tool for
 # Mesale Center, and Hyprland's own dialogs (it warns at every start without them)
 after() {

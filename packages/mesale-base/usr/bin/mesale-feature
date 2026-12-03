@@ -8,9 +8,10 @@ APT=(apt-get -y -o DPkg::Lock::Timeout=300 -o Dpkg::Options::=--force-confold)
 usage() { sed -n 2p "$0"; exit 1; }
 
 load() {
-  NAME="" DESC="" PKGS="" FLATPAKS="" BIN="" NET=0
+  NAME="" DESC="" PKGS="" FLATPAKS="" BIN="" KEEP="" NET=0
   prepare() { :; }
   after() { :; }
+  before_remove() { :; }
   . "$FEATURES/$1"
 }
 
@@ -66,8 +67,10 @@ add() {
 
 remove() {
   load "$1"
+  before_remove || return 1
   [ -z "$FLATPAKS" ] || flatpak uninstall -y --noninteractive --system $FLATPAKS || true
-  [ -z "$PKGS" ] || "${APT[@]}" purge --autoremove $PKGS
+  # pkg+ keeps a package: apt stops instead of removing it along with PKGS
+  [ -z "$PKGS" ] || "${APT[@]}" purge --autoremove $PKGS ${KEEP:+$(printf '%s+ ' $KEEP)}
 }
 
 command=${1:-list}
