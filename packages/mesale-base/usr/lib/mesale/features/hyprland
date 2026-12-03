@@ -4,5 +4,10 @@ DESC="Tiling desktop in Mesale's look; pick Mesale Hyprland at login, set it up 
 NET=1
 PKGS="mesale-hyprland"
 BIN=Hyprland
-# Screen layout tool for Mesale Center; optional, so a missing package does not stop the feature
-after() { apt-get -y -o DPkg::Lock::Timeout=300 install --no-install-recommends nwg-displays 2>/dev/null || true; }
+# Optional extras, so a missing package does not stop the feature: the screen layout tool for
+# Mesale Center, and Hyprland's own dialogs (it warns at every start without them)
+after() {
+  for pkg in nwg-displays hyprland-guiutils; do
+    apt-get -y -o DPkg::Lock::Timeout=300 install --no-install-recommends "$pkg" 2>/dev/null || true
+  done
+}
