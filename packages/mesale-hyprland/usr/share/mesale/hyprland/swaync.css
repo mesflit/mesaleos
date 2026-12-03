@@ -1,5 +1,9 @@
 /* Same glass as the bar. Hyprland blurs both windows (layer rule mesale-glass). */
 * { font-family: "Inter", sans-serif; color: @FG@; }
+/* SwayNC's windows cover the whole screen: only the panel and the cards may show, never
+   the GTK window colour (Mesale's gtk.css paints every window navy or white) */
+window, .blank-window, .floating-notifications, .control-center-window,
+.notification-window { background: transparent; }
 .control-center { background: @POPUP_BG@; border: 1px solid @EDGE@; border-radius: 22px; padding: 6px; }
 .notification-row { outline: none; background: transparent; }
 .notification-row .notification-background { padding: 6px; }
