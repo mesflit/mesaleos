@@ -3,68 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mesale OS: a Linux desktop you assemble yourself</title>
-<meta name="description" content="A Linux desktop you assemble yourself: Debian base, newest kernel, drivers and GNOME.">
+<title>Mesale OS: your desktop's opening scene</title>
+<meta name="description" content="A Linux desktop that looks like the opening of your favourite show: {{LOOK_COUNT}} looks, GNOME or Hyprland, and a window for every setting. Debian underneath.">
 <meta property="og:title" content="Mesale OS">
-<meta property="og:description" content="Debian base, newest kernel, drivers and GNOME. You choose every piece that gets installed.">
+<meta property="og:description" content="{{LOOK_COUNT}} looks, GNOME or Hyprland, a window for every setting. You choose every piece that gets installed.">
 <meta property="og:image" content="https://mesflit.github.io/mesaleos/img/social.jpg">
-<meta name="theme-color" content="#3f86d8">
+<meta name="theme-color" content="#0a1036">
 <link rel="icon" href="img/mesale-logo.svg">
-<link rel="preload" as="image" href="img/day.webp">
+<link rel="preload" as="image" href="img/{{DEFAULT_LOOK}}.webp">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-look="day">
+<body data-look="{{DEFAULT_LOOK}}" data-dark data-accent="purple">
 <a class="skip" href="#main">Skip to content</a>
 <nav class="top" aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="#"><img src="img/mesale-flame.svg" width="28" height="28" alt="">Mesale OS</a>
-    <span class="links"><a href="#why">Why</a><a href="#screenshots">Screenshots</a><a href="#features">Features</a><a href="#install">Install</a><a href="guides.html">Guides</a><a href="#faq">FAQ</a></span>
+  <div class="bar">
+    <a class="brand" href="#"><img src="img/mesale-flame.svg" width="26" height="26" alt="">Mesale</a>
+    <span class="links"><a href="#desktop">Desktop</a><a href="#gui">Center</a><a href="#looks">Looks</a><a href="#features">Features</a><a href="#install">Install</a><a href="guides.html">Guides</a></span>
+    <button type="button" class="chip" id="next-look" title="Next look (L)"><span class="dot" aria-hidden="true"></span><span id="look-name">Starfall</span></button>
     <a class="button small" href="#install">Download</a>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div class="pitch">
-      <p class="badge"><span class="star" aria-hidden="true">✦</span> {{VERSION}} “{{CODENAME}}” · development build</p>
-      <h1>A desktop as light as the sky it wears.</h1>
-      <p class="lead">Debian underneath, the newest kernel, drivers and GNOME on top. You choose every piece that gets installed.</p>
-      <p class="actions">
-        <a class="button" id="download" href="{{REPO}}/releases">Download the ISO</a>
-        <a class="button quiet" href="#features">Choose your features</a>
-      </p>
-      <p class="note" id="release">For 64-bit PCs.</p>
+<header class="hero" id="top">
+  <div class="sky" aria-hidden="true"></div>
+  <canvas id="sparkle" aria-hidden="true"></canvas>
+  <div class="lines" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="badge"><span class="star" aria-hidden="true">✦</span> EP.01 · {{VERSION}} “{{CODENAME}}” · development build</p>
+    <h1 class="title"><span class="t1">Mesale</span><span class="t2">OS</span></h1>
+    <p class="lead"><span id="typed">Your desktop's opening scene.</span><span class="caret" aria-hidden="true"></span></p>
+    <p class="sub">Debian underneath. GNOME or Hyprland on top. {{LOOK_COUNT}} hand-coded skies, and a window for every setting: no config files to learn.</p>
+    <p class="actions">
+      <a class="button big" id="download" href="{{REPO}}/releases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Download the ISO</a>
+      <a class="button ghost big" href="#desktop">See it move</a>
+    </p>
+    <p class="note" id="release">For 64-bit PCs. Press <kbd>L</kbd> and the whole page changes its look.</p>
+  </div>
+  <a class="scroll" href="#main" aria-label="Scroll down"><span></span></a>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="track">
+  <span>{{LOOK_COUNT}} looks</span><span>GNOME or Hyprland</span><span>{{FEATURE_COUNT}} features, one tick each</span><span>A window for every setting</span><span>NVIDIA ready</span><span>Debian sid</span><span>Built with Nix</span><span>Free software</span>
+  <span>{{LOOK_COUNT}} looks</span><span>GNOME or Hyprland</span><span>{{FEATURE_COUNT}} features, one tick each</span><span>A window for every setting</span><span>NVIDIA ready</span><span>Debian sid</span><span>Built with Nix</span><span>Free software</span>
+</div></div>
+
+<main id="main">
+  <section class="wrap desktop" id="desktop">
+    <div class="head"><p class="eyebrow">EP.02 · Two desktops</p><h2>One look, <em>two ways to work</em></h2><p>GNOME with a command bar for everything, or Hyprland that tiles your windows on its own. Same wallpapers, same glass, same floating bar. Switch at the login screen.</p></div>
+    <div class="session-tabs" role="tablist">
+      <button type="button" role="tab" class="tab" data-session="gnome" aria-selected="true">GNOME</button>
+      <button type="button" role="tab" class="tab" data-session="hyprland" aria-selected="false">Hyprland</button>
     </div>
-    <div class="demo">
+    <div class="screen" data-session="gnome">
+      <div class="wall" aria-hidden="true"></div>
       <div class="command" role="search">
         <ul id="results" aria-live="polite"></ul>
         <input id="command" type="text" autocomplete="off" spellcheck="false" placeholder="Search, open, calculate…" aria-label="Try the command bar">
       </div>
-      <p>The command bar opens with <kbd>Super</kbd> <kbd>Space</kbd>. Try <button type="button" class="try">steam</button> or <button type="button" class="try">12*4</button>.</p>
+      <div class="tiles" aria-hidden="true">
+        <div class="win term"><i></i><pre><b>mes@mesale</b> ~ fastfetch
+<span class="k">OS</span>     Mesale OS {{VERSION}} ({{CODENAME}})
+<span class="k">WM</span>     Hyprland
+<span class="k">Shell</span>  fish
+<span class="k">Theme</span>  <span id="term-look">Starfall</span>
+<span class="sw"><u></u><u></u><u></u><u></u><u></u><u></u></span></pre></div>
+        <div class="win center"><i></i><div class="side"><b>Mesale Center</b><span class="on">Look</span><span>Desktop</span><span>Nitro</span><span>Features</span><span>System</span></div><div class="pane"><p>Accent</p><div class="dots"><u></u><u></u><u></u><u></u><u></u></div><p>Gaps</p><div class="slider"><u></u></div><p>Blur</p><div class="switch"></div></div></div>
+        <div class="win files"><i></i><div class="grid"><u></u><u></u><u></u><u></u><u></u><u></u></div></div>
+      </div>
+      <div class="dock" aria-hidden="true"><span class="ws"><b>1</b><b>2</b><b>3</b></span><span class="apps"><u></u><u></u><u></u><u></u></span><span class="clock" id="clock">19:56</span></div>
     </div>
-  </div>
-</header>
+    <p class="hint">GNOME: the command bar opens with <kbd>Super</kbd> <kbd>Space</kbd>. Try <button type="button" class="try">steam</button> or <button type="button" class="try">12*4</button>. Hyprland: <kbd>Super</kbd> <kbd>Return</kbd> for a terminal, and windows tile themselves.</p>
+  </section>
 
-<main id="main">
-  <section class="wrap why" id="why">
-    <div class="head"><p class="eyebrow">Why Mesale OS</p><h2>Simple to start, yours to shape</h2></div>
+  <section class="wrap gui" id="gui">
+    <div class="head"><p class="eyebrow">EP.03 · Mesale Center</p><h2>Everything has a window, <em>nothing needs a dotfile</em></h2><p>Tiling desktops usually mean text files and shortcuts to memorise. Mesale Center sets every part of the system with switches and sliders, and the change shows at once.</p></div>
     <div class="cards">
-      <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Newest hardware support</h3><p>Recent kernel, Mesa and firmware from Debian sid.</p></article>
-      <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></svg><h3>Only what you pick</h3><p>{{FEATURE_COUNT}} optional features, one checkbox each. Nothing is bundled or preselected.</p></article>
-      <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 15h-4l-1 .6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4zM7 11v3M5.5 12.5h3M16 12h.01M18 13.5h.01"/></svg><h3>Ready for games</h3><p>Steam, GameMode, MangoHud and Proton tools, one click away.</p></article>
-      <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><h3>Open from top to bottom</h3><p>Packages, artwork, ISO and this page are built in public from one Nix flake. GPL.</p></article>
+      <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5S14 15 15 15h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><h3>Look</h3><p>Wallpaper, accent, light or dark. The bar, terminal, launcher and notifications follow.</p></article>
+      <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="7" rx="2"/><rect x="13" y="13" width="8" height="7" rx="2"/></svg><h3>Desktop</h3><p>Gaps, corners, borders, blur and animations for Hyprland; panel and command bar for GNOME.</p></article>
+      <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Nitro</h3><p>Fans, performance profiles and keyboard light on Acer laptops. The NitroSense key opens it.</p></article>
+      <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></svg><h3>Features</h3><p>{{FEATURE_COUNT}} apps, drivers and tools. One button installs one thing, another takes it away.</p></article>
     </div>
   </section>
 
   {{SCREENSHOTS}}
 
-  <section class="wrap looks">
-    <div class="head"><p class="eyebrow">Wallpapers</p><h2>A look for every mood</h2><p>Drawn by code in the repository. Tap one to try it here; the installer also sets light or dark mode and the accent colour.</p></div>
+  <section class="wrap looks" id="looks">
+    <div class="head"><p class="eyebrow">EP.05 · Looks</p><h2>{{LOOK_COUNT}} skies, <em>all drawn by code</em></h2><p>Every wallpaper is painted by a program in the repository: anime skies, block worlds, neon cities, dreamscapes. Pick one and this page wears it, or press <kbd>L</kbd>.</p></div>
     <div class="look-row">{{LOOKS}}</div>
   </section>
 
   <section class="wrap features" id="features">
-    <div class="head"><p class="eyebrow">Features</p><h2>You pick all {{FEATURE_COUNT}} of them</h2><p>The installer's own list. Applications come included and can be unchecked. Already installed? Tick and copy the command, or use Mesale Center.</p></div>
+    <div class="head"><p class="eyebrow">EP.06 · Features</p><h2>You pick <em>all {{FEATURE_COUNT}}</em> of them</h2><p>The installer's own list. Nothing is bundled or preselected; applications come included and can be unchecked. Already installed? Tick and copy the command, or use Mesale Center.</p></div>
     <label class="filter"><span class="sr">Search features</span><input id="filter" type="search" placeholder="Search features, for example “game” or “editor”" autocomplete="off"></label>
     <form id="picker">{{FEATURES}}</form>
     <p class="empty" id="empty" hidden>No feature matches that search.</p>
@@ -72,21 +101,21 @@
   </section>
 
   <section class="wrap install" id="install">
-    <div class="head"><p class="eyebrow">Install</p><h2>Up and running in three steps</h2></div>
+    <div class="head"><p class="eyebrow">EP.07 · Install</p><h2>Up and running <em>in three steps</em></h2></div>
     <ol class="steps">
       <li><h3>Download</h3><p>Get the latest ISO from <a href="{{REPO}}/releases">the releases page</a>.</p></li>
       <li><h3>Make a USB stick</h3><p>Use GNOME Disks, balenaEtcher or Ventoy. This erases the stick.</p></li>
-      <li><h3>Boot and install</h3><p>The installer opens by itself and asks for your wallpaper and features.</p></li>
+      <li><h3>Boot and install</h3><p>The installer opens by itself and asks for your look and features.</p></li>
     </ol>
     <div class="vm"><p><b>Just curious?</b> Try it in a VM with Nix installed:</p><code>git clone {{REPO}} &amp;&amp; cd mesaleos &amp;&amp; nix run</code></div>
   </section>
 
   <section class="wrap base" id="base">
-    <div class="head"><p class="eyebrow">Under the hood</p><h2>What it is made of</h2></div>
+    <div class="head"><p class="eyebrow">EP.08 · Under the hood</p><h2>What it is <em>made of</em></h2></div>
     <dl>
       <div><dt>Debian sid</dt><dd>The base system: Debian unstable, updated continuously.</dd></div>
       <div><dt>Kernel, Mesa, firmware</dt><dd>From Debian sid. <span data-version="linux-image-amd64"></span></dd></div>
-      <div><dt>GNOME</dt><dd>From Debian sid, like the rest of the system. <span data-version="gnome-shell"></span></dd></div>
+      <div><dt>GNOME and Hyprland</dt><dd>From Debian sid, like the rest of the system. <span data-version="gnome-shell"></span></dd></div>
       <div><dt>NVIDIA</dt><dd>NVIDIA's own repository, for GTX 16, RTX and newer. Older cards use nouveau.</dd></div>
       <div><dt>File system</dt><dd>ext4, btrfs or xfs, with optional encryption.</dd></div>
       <div><dt>Nix</dt><dd>Artwork, packages, ISO tools and this page are built through one flake.</dd></div>
@@ -94,8 +123,9 @@
   </section>
 
   <section class="wrap faq" id="faq">
-    <div class="head"><p class="eyebrow">Questions</p><h2>Good to know</h2></div>
+    <div class="head"><p class="eyebrow">EP.09 · Questions</p><h2>Good <em>to know</em></h2></div>
     <details><summary>Is it ready for everyday use?</summary><p>Not yet. It is in development and follows Debian unstable (sid), which can occasionally break on an update. Try it in a virtual machine or on a spare computer first.</p></details>
+    <details><summary>GNOME or Hyprland: which one should I pick?</summary><p>GNOME if you like windows you place yourself and a search bar for everything. Hyprland if you want windows to tile on their own and the keyboard to do most of the work. Install Hyprland from Mesale Center and pick it at the login screen; you can keep both.</p></details>
     <details><summary>Can I add or remove things after installing?</summary><p>Yes. Open Mesale Center, or run <code>mesale-feature add</code> and <code>mesale-feature remove</code> in a terminal. The feature list above writes that command for you.</p></details>
     <details><summary>How do updates work?</summary><p>Debian packages update through Debian as usual. Mesale's own packages come from a signed repository that is rebuilt on every change.</p></details>
     <details><summary>A blue screen asks me to “Enroll MOK”. What is it?</summary><p>With Secure Boot on, your computer asks once before it trusts the Mesale kernel or the NVIDIA driver. Choose Enroll MOK, Continue, Yes, and type the password <code>mesale</code>. The <a href="guides.html#secure-boot">Secure Boot guide</a> explains it step by step.</p></details>
@@ -106,6 +136,7 @@
 </main>
 
 <footer><div class="wrap">
+  <p class="next">Next episode</p>
   <p class="brand"><img src="img/mesale-flame.svg" width="36" height="36" alt="">Mesale OS</p>
   <p>{{VERSION}} “{{CODENAME}}”. Free software under the GNU GPL, version 3 or later.</p>
   <p class="links"><a href="{{REPO}}">Source on GitHub</a><a href="{{REPO}}/releases">All builds</a><a href="guides.html">Guides</a><a href="{{REPO}}/issues">Report a problem</a></p>

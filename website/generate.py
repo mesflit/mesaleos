@@ -44,11 +44,18 @@ def feature_html(groups):
     return "\n".join(out)
 
 
+DEFAULT_LOOK = "starfall"
+
+
 def look_html(looks):
+    # Anime skies first: they are the face of the site
+    order = sorted(looks, key=lambda k: looks[k].get("style") != "anime")
     return "".join(
-        f'<button type="button" class="look" data-look="{k}" data-dark="{str(v["dark"]).lower()}" aria-pressed="{str(k == "day").lower()}">'
-        f'<img src="img/{k}-thumb.webp" width="480" height="270" alt="" loading="lazy"><span>{esc(v["name"])}</span></button>'
-        for k, v in looks.items())
+        f'<button type="button" class="look" data-look="{k}" data-dark="{str(looks[k]["dark"]).lower()}" '
+        f'data-accent="{esc(looks[k].get("accent", "blue"))}" aria-pressed="{str(k == DEFAULT_LOOK).lower()}">'
+        f'<img src="img/{k}-thumb.webp" width="480" height="270" alt="" loading="lazy">'
+        f'<span>{esc(looks[k]["name"])}</span><small>{"Dark" if looks[k]["dark"] else "Light"}</small></button>'
+        for k in order)
 
 
 def screenshot_html():
@@ -60,17 +67,19 @@ def screenshot_html():
         f'<button type="button" class="shot-tab" data-shot="{k}" aria-pressed="{str(k == first).lower()}">'
         f'<img src="img/{k}.webp" width="320" height="180" alt="" loading="lazy"><span>{title}</span></button>'
         for k, title in shots)
-    return (f'<section class="wrap shots" id="screenshots"><div class="head"><p class="eyebrow">Screenshots</p>'
-            f'<h2>See it before you install it</h2></div>'
+    return (f'<section class="wrap shots" id="screenshots"><div class="head"><p class="eyebrow">EP.04 · Screenshots</p>'
+            f'<h2>See it before you <em>install it</em></h2></div>'
             f'<figure class="shot-main"><img id="shot" src="img/{first}.webp" width="1600" height="900" '
             f'alt="{first_title} of Mesale OS"></figure><div class="shot-tabs">{tabs}</div></section>')
 
 
 groups = features()
+looks = json.loads(pathlib.Path(args.looks).read_text())
 values = {
     "VERSION": esc(args.version), "CODENAME": esc(args.codename), "REPO": REPO,
     "FEATURES": feature_html(groups), "FEATURE_COUNT": str(sum(map(len, groups.values()))),
-    "LOOKS": look_html(json.loads(pathlib.Path(args.looks).read_text())), "SCREENSHOTS": screenshot_html(),
+    "LOOKS": look_html(looks), "LOOK_COUNT": str(len(looks)), "DEFAULT_LOOK": DEFAULT_LOOK,
+    "SCREENSHOTS": screenshot_html(),
     "SEARCH": json.dumps([[n, d] for items in groups.values() for _, n, d in items]).replace("</", "<\\/"),
 }
 print(re.sub(r"\{\{(\w+)\}\}", lambda m: values[m[1]], pathlib.Path(args.template).read_text()))

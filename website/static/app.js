@@ -38,16 +38,173 @@ for (const button of document.querySelectorAll('.try')) {
 }
 showResults();
 
-// Looks
-const hero = document.querySelector('.hero');
-const looks = document.querySelectorAll('.look');
-for (const look of looks) {
-    look.addEventListener('click', () => {
-        hero.style.setProperty('--hero', `url("img/${look.dataset.look}.webp")`);
-        document.body.toggleAttribute('data-dark', look.dataset.dark === 'true');
-        looks.forEach(other => other.setAttribute('aria-pressed', String(other === look)));
-        hero.scrollIntoView({behavior: 'smooth'});
+// Looks: the page wears the one picked, like the desktop does
+document.documentElement.classList.add('js');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const looks = [...document.querySelectorAll('.look')];
+
+function setLook(look, scroll) {
+    const {dataset} = look;
+    document.documentElement.style.setProperty('--hero', `url("img/${dataset.look}.webp")`);
+    document.body.dataset.look = dataset.look;
+    document.body.dataset.accent = dataset.accent;
+    document.body.toggleAttribute('data-dark', dataset.dark === 'true');
+    const name = look.querySelector('span').textContent;
+    $('look-name').textContent = name;
+    $('term-look').textContent = name;
+    looks.forEach(other => other.setAttribute('aria-pressed', String(other === look)));
+    try {
+        localStorage.setItem('look', dataset.look);
+    } catch {
+        // Private windows: the look simply is not remembered
+    }
+    if (scroll)
+        $('top').scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+}
+
+function nextLook() {
+    const now = looks.findIndex(look => look.getAttribute('aria-pressed') === 'true');
+    setLook(looks[(now + 1) % looks.length], false);
+}
+
+for (const look of looks)
+    look.addEventListener('click', () => setLook(look, true));
+$('next-look').addEventListener('click', nextLook);
+addEventListener('keydown', event => {
+    if (event.key.toLowerCase() === 'l' && !event.ctrlKey && !event.metaKey && !event.altKey
+        && !event.target.closest('input, textarea'))
+        nextLook();
+});
+try {
+    const saved = looks.find(look => look.dataset.look === localStorage.getItem('look'));
+    if (saved)
+        setLook(saved, false);
+} catch {
+    // No storage: keep the default look
+}
+setLook(looks.find(look => look.getAttribute('aria-pressed') === 'true') ?? looks[0], false);
+
+// The title card's second line types itself, like a subtitle
+const lines = ["Your desktop's opening scene.", 'Every setting has a window.', 'GNOME or Hyprland. Same sky.',
+    'You pick every piece.'];
+if (!reduced) {
+    let line = 0, shown = lines[0].length, deleting = true;
+    const typed = $('typed');
+    const tick = () => {
+        const text = lines[line];
+        shown += deleting ? -1 : 1;
+        typed.textContent = text.slice(0, shown);
+        let wait = deleting ? 28 : 55;
+        if (deleting && shown === 0) {
+            deleting = false;
+            line = (line + 1) % lines.length;
+        } else if (!deleting && shown === lines[line].length) {
+            deleting = true;
+            wait = 2600;
+        }
+        setTimeout(tick, wait);
+    };
+    setTimeout(tick, 3200);
+}
+
+// Sparkles in the opening: petals by day, stars and the odd falling star by night
+const canvas = $('sparkle');
+const paint = canvas.getContext('2d');
+let bits = [], running = !reduced, frame = 0;
+
+function resize() {
+    canvas.width = canvas.clientWidth * devicePixelRatio;
+    canvas.height = canvas.clientHeight * devicePixelRatio;
+    bits = Array.from({length: Math.round(canvas.width * canvas.height / 26000 / devicePixelRatio ** 2)}, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+        s: (Math.random() * 2.4 + .6) * devicePixelRatio, a: Math.random() * Math.PI * 2,
+        v: Math.random() * .6 + .3, spin: (Math.random() - .5) * .04,
+    }));
+}
+
+function draw() {
+    if (!running)
+        return;
+    frame++;
+    const dark = document.body.hasAttribute('data-dark');
+    const {width, height} = canvas;
+    paint.clearRect(0, 0, width, height);
+    for (const bit of bits) {
+        if (dark) {
+            const glow = .45 + .55 * Math.sin(frame * .03 * bit.v + bit.a);
+            paint.fillStyle = `rgba(255, 245, 230, ${glow * .9})`;
+            paint.beginPath();
+            paint.arc(bit.x, bit.y, bit.s * .7, 0, Math.PI * 2);
+            paint.fill();
+        } else {
+            bit.x += (bit.v * 1.2 + Math.sin(frame * .01 + bit.a) * .5) * devicePixelRatio;
+            bit.y += bit.v * .9 * devicePixelRatio;
+            bit.a += bit.spin;
+            if (bit.y > height + 20 || bit.x > width + 20) {
+                bit.x = Math.random() * width * .8 - width * .2;
+                bit.y = -20;
+            }
+            paint.save();
+            paint.translate(bit.x, bit.y);
+            paint.rotate(bit.a);
+            paint.fillStyle = 'rgba(255, 183, 207, .85)';
+            paint.beginPath();
+            paint.ellipse(0, 0, bit.s * 2.2, bit.s * 1.2, 0, 0, Math.PI * 2);
+            paint.fill();
+            paint.restore();
+        }
+    }
+    if (dark && frame % 240 < 40) {
+        const t = (frame % 240) / 40, x = width * (.15 + .5 * ((frame / 240 | 0) * .37 % 1)), y = height * .12;
+        const gradient = paint.createLinearGradient(x + t * 260, y + t * 130, x + t * 260 - 160, y + t * 130 - 80);
+        gradient.addColorStop(0, `rgba(255, 255, 255, ${1 - t})`);
+        gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        paint.strokeStyle = gradient;
+        paint.lineWidth = 2 * devicePixelRatio;
+        paint.beginPath();
+        paint.moveTo(x + t * 260, y + t * 130);
+        paint.lineTo(x + t * 260 - 160, y + t * 130 - 80);
+        paint.stroke();
+    }
+    requestAnimationFrame(draw);
+}
+
+if (!reduced) {
+    resize();
+    addEventListener('resize', resize);
+    new IntersectionObserver(([entry]) => {
+        const was = running;
+        running = entry.isIntersecting;
+        if (running && !was)
+            requestAnimationFrame(draw);
+    }).observe($('top'));
+    requestAnimationFrame(draw);
+}
+
+// The desktop: GNOME's command bar or Hyprland's tiles
+const screen = document.querySelector('.screen');
+for (const tab of document.querySelectorAll('.tab')) {
+    tab.addEventListener('click', () => {
+        screen.dataset.session = tab.dataset.session;
+        document.querySelectorAll('.tab').forEach(other => other.setAttribute('aria-selected', String(other === tab)));
     });
+}
+const clock = () => ($('clock').textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'}));
+clock();
+setInterval(clock, 30000);
+
+// Episodes slide in as they reach the screen
+const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('seen');
+            reveal.unobserve(entry.target);
+        }
+    }
+}, {rootMargin: '0px 0px -10% 0px'});
+for (const section of document.querySelectorAll('main > section')) {
+    section.classList.add('reveal');
+    reveal.observe(section);
 }
 
 // Screenshots
