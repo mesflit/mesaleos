@@ -44,4 +44,8 @@ runCommand "mesale-website"
       --screenshots ${../website}/screenshots \
       --version "${release.version}" --codename "${release.codename}" \
       --template ${../website}/template.html >$out/index.html
+    # A new build must never meet a stylesheet or script the browser still holds from the last one
+    css=$(md5sum $out/style.css | cut -c1-10)
+    js=$(md5sum $out/app.js $out/calculator.js | md5sum | cut -c1-10)
+    sed -i "s|href=\"style.css\"|href=\"style.css?$css\"|; s|src=\"app.js\"|src=\"app.js?$js\"|" $out/index.html $out/guides.html
   ''

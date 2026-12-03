@@ -39,7 +39,6 @@ for (const button of document.querySelectorAll('.try')) {
 showResults();
 
 // Looks: the page wears the one picked, like the desktop does
-document.documentElement.classList.add('js');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const looks = [...document.querySelectorAll('.look')];
 
@@ -206,6 +205,9 @@ for (const section of document.querySelectorAll('main > section')) {
     section.classList.add('reveal');
     reveal.observe(section);
 }
+// Only now may sections start hidden: if anything above failed, the page stays fully visible
+document.documentElement.classList.add('js');
+addEventListener('error', () => document.documentElement.classList.remove('js'));
 
 // Screenshots
 const shot = $('shot');
