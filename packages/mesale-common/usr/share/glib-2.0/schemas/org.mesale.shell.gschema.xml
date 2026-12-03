@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
   <schema id="org.mesale.shell" path="/org/mesale/shell/">
-    <key name="theme-mode" type="s"><choices><choice value="light"/><choice value="dark"/><choice value="auto"/></choices><default>'light'</default><summary>Light, dark or auto</summary></key>
+    <key name="theme-mode" type="s"><choices><choice value="light"/><choice value="dark"/><choice value="auto"/></choices><default>'dark'</default><summary>Light, dark or auto</summary></key>
     <key name="auto-switch" type="s"><choices><choice value="hours"/><choice value="sun"/></choices><default>'hours'</default><summary>Auto theme: at set hours, or at sunrise and sunset of the time zone</summary></key>
     <key name="light-hour" type="i"><range min="0" max="23"/><default>7</default><summary>Auto theme turns light at this hour</summary></key>
     <key name="dark-hour" type="i"><range min="0" max="23"/><default>19</default><summary>Auto theme turns dark at this hour</summary></key>

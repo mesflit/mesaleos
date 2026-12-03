@@ -47,7 +47,7 @@ def draw(key):
     # login screen can follow the wallpaper (/usr/lib/mesale/make-greeter).
     greeter = image.resize((1920, 1080), Image.LANCZOS).filter(ImageFilter.GaussianBlur(14))
     greeter.save(SHARE / f"mesale/greeter/{key}.jpg", quality=92)
-    if key == "night":
+    if key == "starfall":   # the default look
         dimmed = image.resize((1920, 1080), Image.LANCZOS).point(lambda p: int(p * .55))
         dimmed.save(SHARE / "mesale/grub.png")
         greeter.save(SHARE / "mesale/greeter.jpg", quality=92)   # until a user picks a wallpaper

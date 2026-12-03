@@ -141,6 +141,9 @@ def gsettings():
     }
 
 
+POP = "ff5fa2"   # sakura pink: Mesale's second colour, beside the accent
+
+
 def tokens(look):
     """Colours for the templates: glass like the GNOME session, accent from Look."""
     dark, accent = look["dark"], ACCENTS.get(look["accent"], ACCENTS["blue"]).lstrip("#")
@@ -149,7 +152,7 @@ def tokens(look):
     popup = "15,23,48,0.86" if dark else "246,249,255,0.86"
     edge = "190,210,255,0.16" if dark else "255,255,255,0.55"
     values = {
-        "ACCENT": "#" + accent, "ACCENT_HEX": accent, "FG": "#" + fg, "FG_HEX": fg,
+        "ACCENT": "#" + accent, "ACCENT_HEX": accent, "POP": "#" + POP, "POP_HEX": POP, "FG": "#" + fg, "FG_HEX": fg,
         "MUTED": "#9fb0cc" if dark else "#56677f",
         "BAR_BG": f"rgba({glass})", "POPUP_BG": f"rgba({popup})", "EDGE": f"rgba({edge})",
         "POPUP_HEX": ("0f1730" if dark else "f6f9ff") + "e0", "EDGE_HEX": ("bed2ff29" if dark else "ffffff8c"),
@@ -172,13 +175,17 @@ class Color(str):
     """rrggbbaa"""
 
 
+class Gradient(tuple):
+    """Colours (rrggbbaa) and, last, an angle in degrees: for borders"""
+
+
 def options(s, look, ver):
     accent = ACCENTS.get(look["accent"], ACCENTS["blue"]).lstrip("#")
     gaps = max(0, int(s["gaps"]))
     result = {
         "general": {
             "gaps_in": gaps // 2, "gaps_out": gaps, "border_size": int(s["border"]),
-            "col.active_border": Color(accent + "ee"),
+            "col.active_border": Gradient((accent + "ee", POP + "ee", 45)),
             "col.inactive_border": Color("bed2ff29" if look["dark"] else "ffffff80"),
             "layout": s["layout"] if s["layout"] in ("dwindle", "master") else "dwindle",
             "resize_on_border": True,
@@ -292,6 +299,8 @@ def conf_value(value):
         return "true" if value else "false"
     if isinstance(value, Color):
         return f"rgba({value})"
+    if isinstance(value, Gradient):
+        return " ".join(f"rgba({c})" for c in value[:-1]) + f" {value[-1]}deg"
     return str(value)
 
 
@@ -373,6 +382,9 @@ def lua_key(key):
 def lua_value(value, key="", depth=1):
     if isinstance(value, bool):
         return "true" if value else "false"
+    if isinstance(value, Gradient):
+        colours = ", ".join(lua_string(f"rgba({c})") for c in value[:-1])
+        return f"{{ colors = {{ {colours} }}, angle = {value[-1]} }}"
     if isinstance(value, Color):
         # Borders take colour strings, other colours a 0xAARRGGBB number
         return lua_string(f"rgba({value})") if "border" in key else f"0x{value[6:]}{value[:6]}"

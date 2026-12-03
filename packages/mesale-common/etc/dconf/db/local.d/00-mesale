@@ -4,8 +4,8 @@ favorite-apps=['org.gnome.Nautilus.desktop','firefox-esr.desktop','org.gnome.Sof
 welcome-dialog-last-shown-version='999'
 
 [org/gnome/desktop/interface]
-color-scheme='prefer-light'
-accent-color='blue'
+color-scheme='prefer-dark'
+accent-color='purple'
 icon-theme='Adwaita'
 cursor-theme='Bibata-Modern-Ice'
 font-name='Inter 11'
@@ -15,12 +15,12 @@ clock-show-date=true
 show-battery-percentage=true
 
 [org/gnome/desktop/background]
-picture-uri='file:///usr/share/backgrounds/mesale/day.jpg'
-picture-uri-dark='file:///usr/share/backgrounds/mesale/night.jpg'
+picture-uri='file:///usr/share/backgrounds/mesale/starfall.jpg'
+picture-uri-dark='file:///usr/share/backgrounds/mesale/starfall.jpg'
 picture-options='zoom'
 
 [org/gnome/desktop/screensaver]
-picture-uri='file:///usr/share/backgrounds/mesale/day.jpg'
+picture-uri='file:///usr/share/backgrounds/mesale/starfall.jpg'
 
 [org/gnome/desktop/wm/preferences]
 button-layout=':minimize,maximize,close'
