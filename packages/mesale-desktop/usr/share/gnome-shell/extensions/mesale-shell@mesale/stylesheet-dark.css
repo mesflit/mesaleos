@@ -3,4 +3,6 @@
 @import url("stylesheet.css");
 
 .popup-menu-content, .osd-window, .modal-dialog { background-color: rgba(16,24,48,0.62); border: 1px solid rgba(190,210,255,0.16); }
-.message, .notification-banner { background-color: rgba(190,210,255,0.10); }
+/* Banners are not blurred (blur-notifications=false in dconf), so keep them nearly opaque. */
+.message { background-color: rgba(190,210,255,0.10); }
+.notification-banner { background-color: rgba(16,24,48,0.88); border: 1px solid rgba(190,210,255,0.16); }

@@ -13,9 +13,11 @@ from PIL import Image, ImageFilter
 import aero
 import glass
 import logo
+import scenes
+import clouds
 from looks import LOOKS
 
-RENDER = {"glass": glass.render, "aero": aero.render}
+RENDER = {"glass": glass.render, "aero": aero.render, "clouds": clouds.render, **scenes.RENDER}
 
 OUT = pathlib.Path(sys.argv[1])
 WIDTH = int(sys.argv[2]) if len(sys.argv) > 2 else 3840
@@ -58,7 +60,7 @@ def wallpapers():
     write(SHARE / "gnome-background-properties/mesale.xml",
           '<?xml version="1.0"?><!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd"><wallpapers>'
           + "".join(entries) + "</wallpapers>")
-    write(SHARE / "mesale/looks.json", json.dumps({k: {"name": v.name, "dark": v.dark} for k, v in LOOKS.items()}))
+    write(SHARE / "mesale/looks.json", json.dumps({k: {"name": v.name, "dark": v.dark, "accent": v.accent} for k, v in LOOKS.items()}))
 
 
 def brand():

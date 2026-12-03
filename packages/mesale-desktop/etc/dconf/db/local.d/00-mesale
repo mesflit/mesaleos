@@ -153,6 +153,8 @@ menu-corner-radius=22
 quick-settings-corner-radius=26
 calendar-corner-radius=22
 notification-corner-radius=18
+# Sliding, stacked banners leave blur behind them; they get a solid background instead (stylesheet-*.css)
+blur-notifications=false
 dialog-corner-radius=24
 
 [org/gnome/shell/extensions/blur-my-shell/overview]

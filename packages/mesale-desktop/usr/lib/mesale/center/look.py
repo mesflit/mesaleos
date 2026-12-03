@@ -62,6 +62,7 @@ class LookPage(Adw.PreferencesPage):
         self.background = settings("org.gnome.desktop.background")
         self.lock_screen = settings("org.gnome.desktop.screensaver")
         self.shell = settings("org.mesale.shell")
+        self.accent_buttons = {}
         for build in (self.wallpaper_group, self.color_group, self.blur_group, self.text_group, self.pointer_group):
             box = build()
             if box:
@@ -97,11 +98,7 @@ class LookPage(Adw.PreferencesPage):
         grid = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, column_spacing=12, row_spacing=12,
                            max_children_per_line=4, min_children_per_line=2, homogeneous=True, margin_top=6)
         current, first = self.background.get_string(key), None
-        try:
-            with open(f"{SHARE}/looks.json") as file:
-                looks = json.load(file)
-        except OSError:
-            looks = {}
+        looks = self.looks()
         tiles = [(f"{SHARE}/previews/{name}.png", f"file://{WALLPAPERS}/{name}.jpg", look["name"])
                  for name, look in looks.items()]
         if current and not current.startswith(f"file://{WALLPAPERS}/"):
@@ -123,6 +120,13 @@ class LookPage(Adw.PreferencesPage):
             grid.append(button)
         return grid
 
+    def looks(self):
+        try:
+            with open(f"{SHARE}/looks.json") as file:
+                return json.load(file)
+        except (OSError, ValueError):
+            return {}
+
     def set_wallpaper(self, button, uri):
         if button.get_active():
             self.background.set_string("picture-uri", uri)
@@ -130,6 +134,20 @@ class LookPage(Adw.PreferencesPage):
                 self.background.set_string("picture-uri-dark", uri)
             if self.lock_screen:
                 self.lock_screen.set_string("picture-uri", uri)
+            self.apply_theme(uri)
+
+    def apply_theme(self, uri):
+        """A Mesale look is a whole theme: it also brings its accent and, unless the style
+        switches by itself, light or dark."""
+        name = os.path.splitext(os.path.basename(uri))[0] if uri.startswith(f"file://{WALLPAPERS}/") else None
+        look = self.looks().get(name)
+        if not look:
+            return
+        accent = self.accent_buttons.get(look.get("accent"))
+        if accent:
+            accent.set_active(True)
+        if self.shell and self.shell.get_string("theme-mode") != "auto":
+            self.shell.set_string("theme-mode", "dark" if look.get("dark") else "light")
 
     def set_dark_wallpaper(self, button, uri):
         if button.get_active():
@@ -202,6 +220,7 @@ class LookPage(Adw.PreferencesPage):
                 button = Gtk.ToggleButton(css_classes=["accent", f"accent-{name}"], group=first, tooltip_text=name,
                                           active=name == current)
                 first = first or button
+                self.accent_buttons[name] = button
                 button.connect("toggled", self.set_accent, name)
                 colors.append(button)
             accent = Adw.ActionRow(title="Accent")
