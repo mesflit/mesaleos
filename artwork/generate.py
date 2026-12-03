@@ -4,6 +4,7 @@
 usage: generate.py OUTPUT [WIDTH]     needs numpy, pillow and rsvg-convert
 """
 import json
+import multiprocessing
 import pathlib
 import subprocess
 import sys
@@ -35,28 +36,34 @@ def write_png(path, svg, width=None):
     subprocess.run(["rsvg-convert", "-o", str(path), *size], input=svg.encode(), check=True)
 
 
+def draw(key):
+    """One look: the wallpaper, its preview and its login screen. Runs in a worker process."""
+    look = LOOKS[key]
+    image = RENDER[look.style](look, (WIDTH, WIDTH * 9 // 16))   # drawn at full size, not upscaled
+    image.save(SHARE / f"backgrounds/mesale/{key}.jpg", quality=93, subsampling=0)
+    image.resize((640, 360), Image.LANCZOS).save(SHARE / f"mesale/previews/{key}.png")
+    # Login screen: already blurred, so it costs nothing to draw. One per look, so the
+    # login screen can follow the wallpaper (/usr/lib/mesale/make-greeter).
+    greeter = image.resize((1920, 1080), Image.LANCZOS).filter(ImageFilter.GaussianBlur(14))
+    greeter.save(SHARE / f"mesale/greeter/{key}.jpg", quality=92)
+    if key == "night":
+        dimmed = image.resize((1920, 1080), Image.LANCZOS).point(lambda p: int(p * .55))
+        dimmed.save(SHARE / "mesale/grub.png")
+        greeter.save(SHARE / "mesale/greeter.jpg", quality=92)   # until a user picks a wallpaper
+
+
 def wallpapers():
-    folder, previews = SHARE / "backgrounds/mesale", SHARE / "mesale/previews"
-    folder.mkdir(parents=True, exist_ok=True)
-    previews.mkdir(parents=True, exist_ok=True)
-    entries = []
-    for key, look in LOOKS.items():
-        image = RENDER[look.style](look, (WIDTH, WIDTH * 9 // 16))   # drawn at full size, not upscaled
-        image.save(folder / f"{key}.jpg", quality=93, subsampling=0)
-        image.resize((640, 360), Image.LANCZOS).save(previews / f"{key}.png")
-        # Login screen: already blurred, so it costs nothing to draw. One per look, so the
-        # login screen can follow the wallpaper (/usr/lib/mesale/make-greeter).
-        greeter = image.resize((1920, 1080), Image.LANCZOS).filter(ImageFilter.GaussianBlur(14))
-        (SHARE / "mesale/greeter").mkdir(parents=True, exist_ok=True)
-        greeter.save(SHARE / f"mesale/greeter/{key}.jpg", quality=92)
-        if key == "night":
-            dimmed = image.resize((1920, 1080), Image.LANCZOS).point(lambda p: int(p * .55))
-            dimmed.save(SHARE / "mesale/grub.png")
-            greeter.save(SHARE / "mesale/greeter.jpg", quality=92)   # until a user picks a wallpaper
-        entries.append(
-            f'<wallpaper deleted="false"><name>{look.name}</name>'
-            f'<filename>/usr/share/backgrounds/mesale/{key}.jpg</filename><options>zoom</options>'
-            f'<pcolor>{look.sky[0]}</pcolor><scolor>{look.sky[1]}</scolor></wallpaper>')
+    for folder in ("backgrounds/mesale", "mesale/previews", "mesale/greeter"):
+        (SHARE / folder).mkdir(parents=True, exist_ok=True)
+    # Every look is independent: draw them on all cores (8 minutes alone on a CI runner)
+    with multiprocessing.Pool() as pool:
+        for _ in pool.imap_unordered(draw, LOOKS):
+            pass
+    entries = [
+        f'<wallpaper deleted="false"><name>{look.name}</name>'
+        f'<filename>/usr/share/backgrounds/mesale/{key}.jpg</filename><options>zoom</options>'
+        f'<pcolor>{look.sky[0]}</pcolor><scolor>{look.sky[1]}</scolor></wallpaper>'
+        for key, look in LOOKS.items()]
     write(SHARE / "gnome-background-properties/mesale.xml",
           '<?xml version="1.0"?><!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd"><wallpapers>'
           + "".join(entries) + "</wallpapers>")
@@ -73,5 +80,6 @@ def brand():
     write(SHARE / "mesale/fastfetch.txt", logo.terminal())
 
 
-wallpapers()
-brand()
+if __name__ == "__main__":
+    wallpapers()
+    brand()

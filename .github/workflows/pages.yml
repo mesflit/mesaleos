@@ -17,8 +17,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v31
+      # The wallpapers take minutes to draw and rarely change: keep them between runs
+      - id: artwork
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/artwork-cache
+          key: artwork-${{ hashFiles('artwork/**', 'nix/artwork.nix', 'flake.lock') }}
+      - name: Restore the artwork
+        if: steps.artwork.outputs.cache-hit == 'true'
+        run: nix copy --no-check-sigs --from "file://$HOME/artwork-cache" "$(nix eval --raw .#artwork.outPath)" || true
       - name: Build
         run: cp -rL --no-preserve=mode "$(nix build --no-link --print-out-paths .#website)" site
+      - name: Keep the artwork
+        if: steps.artwork.outputs.cache-hit != 'true'
+        run: nix copy --to "file://$HOME/artwork-cache" .#artwork
+      - if: steps.artwork.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true   # the other workflow may have saved it first
+        with:
+          path: ~/artwork-cache
+          key: ${{ steps.artwork.outputs.cache-primary-key }}
       - name: Publish the apt repository
         env:
           APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
