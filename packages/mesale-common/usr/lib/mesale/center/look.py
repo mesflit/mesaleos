@@ -6,6 +6,7 @@ import shutil
 
 from gi.repository import Adw, Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango
 
+import measwm
 import panel
 from accents import ACCENTS
 from widgets import choice, group, has_key, link, settings, slider, spawn
@@ -294,8 +295,13 @@ class LookPage(Adw.PreferencesPage):
             size.set_digits(2)
             self.interface.bind("text-scaling-factor", size, "value", Gio.SettingsBindFlags.DEFAULT)
             rows.append(size)
-        rows.append(link("Screen scale", "In Settings, Displays",
-                         lambda: spawn(["gnome-control-center", "display"])))
+        if measwm.running():
+            # measwm's displays are on the Desktop page.
+            rows.append(link("Screen scale", "On the Desktop page, Displays",
+                             lambda: self.get_root().stack.set_visible_child_name("desktop")))
+        else:
+            rows.append(link("Screen scale", "In Settings, Displays",
+                             lambda: spawn(["gnome-control-center", "display"])))
         return group("Text", rows)
 
     def font_row(self, title, key):

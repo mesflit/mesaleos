@@ -9,3 +9,10 @@ environment {
     XCURSOR_THEME "Bibata-Modern-Ice"
     XCURSOR_SIZE "24"
 }
+
+// The session's helper: writes Mesale Center's choices and the Look page's accent and
+// pointer to the file below, and locks the screen after the chosen time.
+spawn-at-startup "python3" "/usr/lib/mesale/measwm/settings.py" "daemon"
+
+// Mesale Center's settings, last so they win.
+include "~/.config/mesale/measwm.kdl"

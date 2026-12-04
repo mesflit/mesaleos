@@ -11,6 +11,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, Gtk  # noqa: E402
 
 import hyprland  # noqa: E402
+import measwm  # noqa: E402
 import nitro  # noqa: E402
 from desktop import DesktopPage  # noqa: E402
 from features import FeaturesPage  # noqa: E402
@@ -27,7 +28,9 @@ preferencesgroup .heading { font-family: "Noto Serif", serif; font-style: italic
 
 
 def desktop_page():
-    """GNOME's bar and shell settings, or Hyprland's in that session."""
+    """GNOME's bar and shell settings, or Hyprland's or measwm's in those sessions."""
+    if measwm.running():
+        return measwm.MeaswmPage()
     if hyprland.running():
         return hyprland.HyprlandPage()
     return DesktopPage()

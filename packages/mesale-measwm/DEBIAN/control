@@ -4,8 +4,8 @@ Architecture: amd64
 Maintainer: Mesale OS <mesale@localhost>
 Section: x11
 Priority: optional
-Depends: mesale-common, libc6 (>= 2.39), libgcc-s1, libgbm1, libdrm2, libegl1, libegl-mesa0 | libegl-vendor, libinput10, libseat1, libudev1, libxkbcommon0, fontconfig, foot, wl-clipboard, grim
-Recommends: xwayland-satellite, xdg-desktop-portal-gtk, wireplumber, brightnessctl
+Depends: mesale-common, libc6 (>= 2.39), libgcc-s1, libgbm1, libdrm2, libegl1, libegl-mesa0 | libegl-vendor, libinput10, libseat1, libudev1, libxkbcommon0, fontconfig, foot, wl-clipboard, grim, python3, mate-polkit | hyprpolkitagent | lxqt-policykit
+Recommends: xwayland-satellite, xdg-desktop-portal-gtk, wireplumber, brightnessctl, swaylock, swayidle, slurp
 Description: measwm: Mesale's own Wayland compositor
  A third session for the login screen: windows side by side on a strip that
  scrolls, with the bar and the app menu built in. Two looks, horizon (sky,
