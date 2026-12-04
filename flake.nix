@@ -14,7 +14,7 @@
   };
   # measwm, Mesale's own Wayland compositor, lives in its own repository too
   inputs.measwm = {
-    url = "github:mesflit/measwm/ccr-5ef9c728-65605u";
+    url = "github:mesflit/measwm/main";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
