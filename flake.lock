@@ -27,11 +27,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796411690,
-        "narHash": "sha256-7+0UGFsQpQnHoLEuw9YPttPxa+7gR2zByl4IeIQ77yg=",
+        "lastModified": 1796412503,
+        "narHash": "sha256-8FeDN+qX+vEvNsJojQXG+eSzRUdwGVaZg4bBaih0B8M=",
         "owner": "mesflit",
         "repo": "measwm",
-        "rev": "13418e9b36e3196787115c057547643b9f5d69c1",
+        "rev": "f10ba63362397157e2327670590b850649125057",
         "type": "github"
       },
       "original": {
