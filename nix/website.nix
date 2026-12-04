@@ -6,6 +6,7 @@
   imagemagick,
   woff2,
   inter,
+  noto-fonts,
   artwork,
 }:
 let
@@ -14,7 +15,10 @@ in
 runCommand "mesale-website"
   {
     nativeBuildInputs = [
-      python3
+      (python3.withPackages (p: [
+        p.fonttools
+        p.brotli
+      ]))
       imagemagick
       woff2
     ];
@@ -32,11 +36,15 @@ runCommand "mesale-website"
       [ -e "$s" ] || continue
       magick "$s" -quality 88 $out/img/$(basename "$s" .png).webp
     done
-    magick $out/img/starfall.webp -resize 1200x630^ -gravity center -extent 1200x630 -quality 85 $out/img/social.jpg
+    magick $out/img/cobalt.webp -resize 1200x630^ -gravity center -extent 1200x630 -quality 85 $out/img/social.jpg
     cp ${artwork}/usr/share/icons/hicolor/scalable/apps/mesale-{logo,flame}.svg $out/img/
     cp ${inter}/share/fonts/truetype/InterVariable.ttf inter.ttf
     woff2_compress inter.ttf
     cp inter.woff2 $out/fonts/
+    # The serif of titles and captions, cut down to Latin: the whole font is 2 MB
+    pyftsubset ${noto-fonts}/share/fonts/noto/NotoSerif-Italic.ttf --flavor=woff2 \
+      --unicodes="U+0000-024F,U+2000-206F,U+2190-21FF,U+2116,U+2122,U+00B0" --layout-features='*' \
+      --output-file=$out/fonts/serif-italic.woff2
 
     python3 ${../website}/generate.py \
       --features ${../packages/mesale-base/usr/lib/mesale/features} \

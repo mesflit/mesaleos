@@ -19,9 +19,10 @@ from system import SystemPage  # noqa: E402
 
 CSS = """
 .accent { border-radius: 999px; min-width: 34px; min-height: 34px; padding: 0; }
-.accent:checked { outline: 3px solid alpha(currentColor, .7); outline-offset: 3px; }
-.wallpaper { padding: 0; border-radius: 14px; }
-.wallpaper:checked { outline: 3px solid var(--accent-bg-color); outline-offset: 3px; }
+.accent:checked { outline: 1px solid currentColor; outline-offset: 4px; }
+.wallpaper { padding: 0; border-radius: 3px; }
+.wallpaper:checked { outline: 1px solid var(--accent-bg-color); outline-offset: 4px; }
+preferencesgroup .heading { font-family: "Noto Serif", serif; font-style: italic; font-weight: 400; font-size: 1.3em; }
 """ + "".join(f".accent-{name} {{ background: {color}; }}" for name, color in ACCENTS.items())
 
 

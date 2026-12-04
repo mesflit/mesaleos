@@ -83,9 +83,9 @@ try {
 }
 setLook(looks.find(look => look.getAttribute('aria-pressed') === 'true') ?? looks[0], false);
 
-// The title card's second line types itself, like a subtitle
-const lines = ["Your desktop's opening scene.", 'Every setting has a window.', 'GNOME or Hyprland. Same sky.',
-    'You pick every piece.'];
+// The subtitle under the title types itself, line by line
+const lines = ['A desktop drawn in light.', 'Every setting has a window.', 'GNOME or Hyprland. Same sky.',
+    'You choose every piece.'];
 if (!reduced) {
     let line = 0, shown = lines[0].length, deleting = true;
     const typed = $('typed');
@@ -93,31 +93,34 @@ if (!reduced) {
         const text = lines[line];
         shown += deleting ? -1 : 1;
         typed.textContent = text.slice(0, shown);
-        let wait = deleting ? 28 : 55;
+        let wait = deleting ? 24 : 60;
         if (deleting && shown === 0) {
             deleting = false;
             line = (line + 1) % lines.length;
         } else if (!deleting && shown === lines[line].length) {
             deleting = true;
-            wait = 2600;
+            wait = 2800;
         }
         setTimeout(tick, wait);
     };
-    setTimeout(tick, 3200);
+    setTimeout(tick, 3400);
 }
 
-// Sparkles in the opening: petals by day, stars and the odd falling star by night
+// A constellation in the opening: drifting stars, hairlines between neighbours,
+// marker squares around a few. The opening is always cobalt, so they are white.
 const canvas = $('sparkle');
 const paint = canvas.getContext('2d');
-let bits = [], running = !reduced, frame = 0;
+let stars = [], running = !reduced, frame = 0;
 
 function resize() {
     canvas.width = canvas.clientWidth * devicePixelRatio;
     canvas.height = canvas.clientHeight * devicePixelRatio;
-    bits = Array.from({length: Math.round(canvas.width * canvas.height / 26000 / devicePixelRatio ** 2)}, () => ({
+    const count = Math.min(90, Math.round(canvas.clientWidth * canvas.clientHeight / 16000));
+    stars = Array.from({length: count}, (_, i) => ({
         x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-        s: (Math.random() * 2.4 + .6) * devicePixelRatio, a: Math.random() * Math.PI * 2,
-        v: Math.random() * .6 + .3, spin: (Math.random() - .5) * .04,
+        r: (Math.random() ** 3 * 3 + 1) * devicePixelRatio,
+        vx: (Math.random() - .5) * .12 * devicePixelRatio, vy: (Math.random() - .5) * .08 * devicePixelRatio,
+        phase: Math.random() * Math.PI * 2, marked: i % 7 === 0,
     }));
 }
 
@@ -125,45 +128,43 @@ function draw() {
     if (!running)
         return;
     frame++;
-    const dark = document.body.hasAttribute('data-dark');
+    // The opening is always drawn in cobalt, so its stars are always light
+    const ink = '255, 255, 255';
     const {width, height} = canvas;
+    const reach = 150 * devicePixelRatio;
     paint.clearRect(0, 0, width, height);
-    for (const bit of bits) {
-        if (dark) {
-            const glow = .45 + .55 * Math.sin(frame * .03 * bit.v + bit.a);
-            paint.fillStyle = `rgba(255, 245, 230, ${glow * .9})`;
-            paint.beginPath();
-            paint.arc(bit.x, bit.y, bit.s * .7, 0, Math.PI * 2);
-            paint.fill();
-        } else {
-            bit.x += (bit.v * 1.2 + Math.sin(frame * .01 + bit.a) * .5) * devicePixelRatio;
-            bit.y += bit.v * .9 * devicePixelRatio;
-            bit.a += bit.spin;
-            if (bit.y > height + 20 || bit.x > width + 20) {
-                bit.x = Math.random() * width * .8 - width * .2;
-                bit.y = -20;
+    paint.lineWidth = devicePixelRatio * .6;
+    for (const star of stars) {
+        star.x = (star.x + star.vx + width) % width;
+        star.y = (star.y + star.vy + height) % height;
+    }
+    for (let i = 0; i < stars.length; i++) {
+        for (let j = i + 1; j < stars.length; j++) {
+            const a = stars[i], b = stars[j];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < reach) {
+                paint.strokeStyle = `rgba(${ink}, ${(1 - d / reach) * .35})`;
+                paint.beginPath();
+                paint.moveTo(a.x, a.y);
+                paint.lineTo(b.x, b.y);
+                paint.stroke();
             }
-            paint.save();
-            paint.translate(bit.x, bit.y);
-            paint.rotate(bit.a);
-            paint.fillStyle = 'rgba(255, 183, 207, .85)';
-            paint.beginPath();
-            paint.ellipse(0, 0, bit.s * 2.2, bit.s * 1.2, 0, 0, Math.PI * 2);
-            paint.fill();
-            paint.restore();
         }
     }
-    if (dark && frame % 240 < 40) {
-        const t = (frame % 240) / 40, x = width * (.15 + .5 * ((frame / 240 | 0) * .37 % 1)), y = height * .12;
-        const gradient = paint.createLinearGradient(x + t * 260, y + t * 130, x + t * 260 - 160, y + t * 130 - 80);
-        gradient.addColorStop(0, `rgba(255, 255, 255, ${1 - t})`);
-        gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
-        paint.strokeStyle = gradient;
-        paint.lineWidth = 2 * devicePixelRatio;
+    for (const star of stars) {
+        const glow = .55 + .45 * Math.sin(frame * .02 + star.phase);
+        paint.fillStyle = `rgba(${ink}, ${glow})`;
+        paint.shadowColor = 'rgba(185, 189, 240, .9)';
+        paint.shadowBlur = star.r * 4;
         paint.beginPath();
-        paint.moveTo(x + t * 260, y + t * 130);
-        paint.lineTo(x + t * 260 - 160, y + t * 130 - 80);
-        paint.stroke();
+        paint.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+        paint.fill();
+        paint.shadowBlur = 0;
+        if (star.marked) {
+            const half = star.r + 7 * devicePixelRatio;
+            paint.strokeStyle = `rgba(${ink}, .7)`;
+            paint.strokeRect(star.x - half, star.y - half, half * 2, half * 2);
+        }
     }
     requestAnimationFrame(draw);
 }

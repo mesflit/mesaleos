@@ -1,23 +1,23 @@
 /* Rules for both styles. stylesheet-dark.css and stylesheet-light.css import this file
    and add their colours; edit shared rules only here. */
-.mesale-backdrop { background-color: rgba(6,10,24,0.28); }
-.mesale-command { width: 620px; border-radius: 24px; padding: 8px; border-width: 1px; box-shadow: 0 10px 30px rgba(0,0,0,0.30); }
-.mesale-entry { font-size: 16px; border: none; border-radius: 16px; padding: 12px 14px; background-color: transparent; color: inherit; box-shadow: none; caret-color: #5b9cf0; }
+.mesale-backdrop { background-color: rgba(5,4,26,0.32); }
+.mesale-command { width: 620px; border-radius: 8px; padding: 8px; border-width: 1px; box-shadow: 0 10px 30px rgba(0,0,0,0.30); }
+.mesale-entry { font-family: "Noto Serif", serif; font-style: italic; font-size: 18px; border: none; border-radius: 4px; padding: 12px 14px; background-color: transparent; color: inherit; box-shadow: none; caret-color: #ffffff; }
 .mesale-entry:focus { border: none; box-shadow: none; background-color: transparent; }
 .mesale-entry .hint-text { color: rgba(140,160,200,0.85); }
 .mesale-entry StIcon { color: rgba(140,160,200,0.95); padding-right: 4px; }
-.mesale-separator { height: 1px; margin: 2px 10px 6px 10px; background-color: rgba(140,165,215,0.20); }
+.mesale-separator { height: 1px; margin: 2px 10px 6px 10px; background-color: rgba(185,189,240,0.20); }
 .mesale-list { padding: 2px 0; spacing: 2px; }
-.mesale-row { border-radius: 14px; padding: 8px 12px; text-align: left; transition-duration: 100ms; }
-.mesale-row.selected { background-color: rgba(70,140,235,0.24); }
+.mesale-row { border-radius: 3px; padding: 8px 12px; text-align: left; transition-duration: 100ms; }
+.mesale-row.selected { background-color: rgba(59,44,255,0.45); box-shadow: inset 2px 0 0 #ffffff; }
 .mesale-title { font-size: 15px; }
-.mesale-kind { font-size: 12px; color: rgba(140,160,200,0.95); }
+.mesale-kind { font-family: "Cascadia Code", monospace; font-size: 11px; letter-spacing: 1px; color: rgba(140,160,200,0.95); }
 .mesale-subtitle { font-size: 12px; color: rgba(140,160,200,0.95); }
 .mesale-hints { font-size: 11px; padding: 0 12px 6px 12px; color: rgba(140,160,200,0.85); }
-.mesale-key { font-size: 12px; font-weight: bold; padding: 2px 8px; border-radius: 8px; background-color: rgba(255,95,162,0.30); }
-.popup-menu-content, .candidate-popup-content { border-radius: 22px; }
-.quick-settings { border-radius: 26px; padding: 18px; }
-.message, .notification-banner { border-radius: 18px; }
-.modal-dialog { border-radius: 24px; }
-.workspace-background { border-radius: 24px; }
+.mesale-key { font-size: 12px; font-weight: bold; padding: 2px 8px; border-radius: 2px; background-color: rgba(59,44,255,0.40); }
+.popup-menu-content, .candidate-popup-content { border-radius: 8px; }
+.quick-settings { border-radius: 10px; padding: 18px; }
+.message, .notification-banner { border-radius: 6px; }
+.modal-dialog { border-radius: 8px; }
+.workspace-background { border-radius: 6px; }
 

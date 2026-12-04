@@ -141,21 +141,28 @@ def gsettings():
     }
 
 
-POP = "ff5fa2"   # sakura pink: Mesale's second colour, beside the accent
+COBALT = "3b2cff"   # Mesale's own blue: borders, the star, the lock screen
+
+
+def accent_hex(look):
+    """The accent picked in Look. Blue, the default, is Mesale's cobalt rather than GNOME's blue."""
+    if look["accent"] == "blue":
+        return COBALT
+    return ACCENTS.get(look["accent"], ACCENTS["blue"]).lstrip("#")
 
 
 def tokens(look):
     """Colours for the templates: glass like the GNOME session, accent from Look."""
-    dark, accent = look["dark"], ACCENTS.get(look["accent"], ACCENTS["blue"]).lstrip("#")
+    dark, accent = look["dark"], accent_hex(look)
     fg, bg, colors = PALETTE[dark]
-    glass = "15,23,48,0.72" if dark else "255,255,255,0.42"
-    popup = "15,23,48,0.86" if dark else "246,249,255,0.86"
-    edge = "190,210,255,0.16" if dark else "255,255,255,0.55"
+    glass = "6,5,30,0.7" if dark else "255,255,255,0.42"
+    popup = "8,6,36,0.88" if dark else "246,249,255,0.86"
+    edge = "185,189,240,0.18" if dark else "255,255,255,0.55"
     values = {
-        "ACCENT": "#" + accent, "ACCENT_HEX": accent, "POP": "#" + POP, "POP_HEX": POP, "FG": "#" + fg, "FG_HEX": fg,
-        "MUTED": "#9fb0cc" if dark else "#56677f",
+        "ACCENT": "#" + accent, "ACCENT_HEX": accent, "COBALT": "#" + COBALT, "COBALT_HEX": COBALT, "FG": "#" + fg, "FG_HEX": fg,
+        "MUTED": "#9da2d6" if dark else "#56677f",
         "BAR_BG": f"rgba({glass})", "POPUP_BG": f"rgba({popup})", "EDGE": f"rgba({edge})",
-        "POPUP_HEX": ("0f1730" if dark else "f6f9ff") + "e0", "EDGE_HEX": ("bed2ff29" if dark else "ffffff8c"),
+        "POPUP_HEX": ("080624" if dark else "f6f9ff") + "e0", "EDGE_HEX": ("b9bdf02e" if dark else "ffffff8c"),
         "TERM_FG": fg, "TERM_BG": bg, "SELECTION_HEX": accent + "55",
         "WALLPAPER": look["wallpaper"], "RUN": RUN, "FOOT_COLORS": foot_colors(),
     }
@@ -180,13 +187,13 @@ class Gradient(tuple):
 
 
 def options(s, look, ver):
-    accent = ACCENTS.get(look["accent"], ACCENTS["blue"]).lstrip("#")
+    accent = accent_hex(look)
     gaps = max(0, int(s["gaps"]))
     result = {
         "general": {
             "gaps_in": gaps // 2, "gaps_out": gaps, "border_size": int(s["border"]),
-            "col.active_border": Gradient((accent + "ee", POP + "ee", 45)),
-            "col.inactive_border": Color("bed2ff29" if look["dark"] else "ffffff80"),
+            "col.active_border": Gradient((accent + "ee", "ffffffcc", 45)),
+            "col.inactive_border": Color("b9bdf029" if look["dark"] else "ffffff80"),
             "layout": s["layout"] if s["layout"] in ("dwindle", "master") else "dwindle",
             "resize_on_border": True,
         },

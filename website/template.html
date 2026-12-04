@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mesale OS: your desktop's opening scene</title>
-<meta name="description" content="A Linux desktop that looks like the opening of your favourite show: {{LOOK_COUNT}} looks, GNOME or Hyprland, and a window for every setting. Debian underneath.">
+<title>Mesale OS: a desktop drawn in light</title>
+<meta name="description" content="A Linux desktop drawn in light: {{LOOK_COUNT}} looks, GNOME or Hyprland, and a window for every setting. Debian underneath.">
 <meta property="og:title" content="Mesale OS">
 <meta property="og:description" content="{{LOOK_COUNT}} looks, GNOME or Hyprland, a window for every setting. You choose every piece that gets installed.">
 <meta property="og:image" content="https://mesflit.github.io/mesaleos/img/social.jpg">
-<meta name="theme-color" content="#0a1036">
+<meta name="theme-color" content="#05041a">
 <link rel="icon" href="img/mesale-logo.svg">
 <link rel="preload" as="image" href="img/{{DEFAULT_LOOK}}.webp">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-look="{{DEFAULT_LOOK}}" data-dark data-accent="purple">
+<body data-look="{{DEFAULT_LOOK}}" data-dark data-accent="blue">
 <a class="skip" href="#main">Skip to content</a>
 <nav class="top" aria-label="Main">
   <div class="bar">
-    <a class="brand" href="#"><img src="img/mesale-flame.svg" width="26" height="26" alt="">Mesale</a>
+    <a class="brand" href="#"><img src="img/mesale-flame.svg" width="22" height="22" alt="">Mesale</a>
     <span class="links"><a href="#desktop">Desktop</a><a href="#gui">Center</a><a href="#looks">Looks</a><a href="#features">Features</a><a href="#install">Install</a><a href="guides.html">Guides</a></span>
-    <button type="button" class="chip" id="next-look" title="Next look (L)"><span class="dot" aria-hidden="true"></span><span id="look-name">Starfall</span></button>
+    <button type="button" class="chip" id="next-look" title="Next look (L)"><span class="dot" aria-hidden="true"></span><span id="look-name">Cobalt</span></button>
     <a class="button small" href="#install">Download</a>
   </div>
 </nav>
@@ -27,17 +27,29 @@
 <header class="hero" id="top">
   <div class="sky" aria-hidden="true"></div>
   <canvas id="sparkle" aria-hidden="true"></canvas>
-  <div class="lines" aria-hidden="true"></div>
+  <svg class="astrolabe" viewBox="-100 -100 200 200" aria-hidden="true">
+    <circle r="96"/><circle r="80"/><circle r="62" class="faint"/><circle r="34"/>
+    <circle r="88" class="ticks"/><circle r="72" class="arc"/><circle r="96" class="arc two"/>
+    <path d="M-96 0H96M0-96V96M-68-68 68 68M-68 68 68-68" class="faint"/>
+    <ellipse rx="99" ry="34" transform="rotate(-18)" class="faint"/>
+  </svg>
+  <div class="hud" aria-hidden="true">
+    <span class="tl">Mesale OS<br>{{VERSION}} “{{CODENAME}}”</span>
+    <span class="tr">RA 05h 34m 32s<br>DEC +22° 00′ 52″</span>
+    <span class="bl">Nº 01 / Opening</span>
+    <span class="br">Debian sid · GNOME · Hyprland</span>
+  </div>
+  <p class="verse" aria-hidden="true">Every torch begins in the dark.</p>
   <div class="hero-copy">
-    <p class="badge"><span class="star" aria-hidden="true">✦</span> EP.01 · {{VERSION}} “{{CODENAME}}” · development build</p>
-    <h1 class="title"><span class="t1">Mesale</span><span class="t2">OS</span></h1>
-    <p class="lead"><span id="typed">Your desktop's opening scene.</span><span class="caret" aria-hidden="true"></span></p>
-    <p class="sub">Debian underneath. GNOME or Hyprland on top. {{LOOK_COUNT}} hand-coded skies, and a window for every setting: no config files to learn.</p>
+    <p class="badge">Development build · {{LOOK_COUNT}} looks · {{FEATURE_COUNT}} features</p>
+    <h1 class="title" data-text="Mesale">Mesale</h1>
+    <p class="lead"><span id="typed">A desktop drawn in light.</span><span class="caret" aria-hidden="true"></span></p>
+    <p class="sub">Debian underneath. GNOME or Hyprland on top. {{LOOK_COUNT}} skies drawn by code, and a window for every setting: no config files to learn.</p>
     <p class="actions">
       <a class="button big" id="download" href="{{REPO}}/releases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Download the ISO</a>
       <a class="button ghost big" href="#desktop">See it move</a>
     </p>
-    <p class="note" id="release">For 64-bit PCs. Press <kbd>L</kbd> and the whole page changes its look.</p>
+    <p class="note" id="release">For 64-bit PCs. Press <kbd>L</kbd> and the page changes its sky.</p>
   </div>
   <a class="scroll" href="#main" aria-label="Scroll down"><span></span></a>
 </header>
@@ -49,7 +61,7 @@
 
 <main id="main">
   <section class="wrap desktop" id="desktop">
-    <div class="head"><p class="eyebrow">EP.02 · Two desktops</p><h2>One look, <em>two ways to work</em></h2><p>GNOME with a command bar for everything, or Hyprland that tiles your windows on its own. Same wallpapers, same glass, same floating bar. Switch at the login screen.</p></div>
+    <div class="head"><p class="eyebrow"><b>02</b>Two desktops</p><h2>One look, <em>two ways to work</em></h2><p>GNOME with a command bar for everything, or Hyprland that tiles your windows on its own. Same wallpapers, same glass, same floating bar. Switch at the login screen.</p></div>
     <div class="session-tabs" role="tablist">
       <button type="button" role="tab" class="tab" data-session="gnome" aria-selected="true">GNOME</button>
       <button type="button" role="tab" class="tab" data-session="hyprland" aria-selected="false">Hyprland</button>
@@ -65,7 +77,7 @@
 <span class="k">OS</span>     Mesale OS {{VERSION}} ({{CODENAME}})
 <span class="k">WM</span>     Hyprland
 <span class="k">Shell</span>  fish
-<span class="k">Theme</span>  <span id="term-look">Starfall</span>
+<span class="k">Theme</span>  <span id="term-look">Cobalt</span>
 <span class="sw"><u></u><u></u><u></u><u></u><u></u><u></u></span></pre></div>
         <div class="win center"><i></i><div class="side"><b>Mesale Center</b><span class="on">Look</span><span>Desktop</span><span>Nitro</span><span>Features</span><span>System</span></div><div class="pane"><p>Accent</p><div class="dots"><u></u><u></u><u></u><u></u><u></u></div><p>Gaps</p><div class="slider"><u></u></div><p>Blur</p><div class="switch"></div></div></div>
         <div class="win files"><i></i><div class="grid"><u></u><u></u><u></u><u></u><u></u><u></u></div></div>
@@ -76,7 +88,7 @@
   </section>
 
   <section class="wrap gui" id="gui">
-    <div class="head"><p class="eyebrow">EP.03 · Mesale Center</p><h2>Everything has a window, <em>nothing needs a dotfile</em></h2><p>Tiling desktops usually mean text files and shortcuts to memorise. Mesale Center sets every part of the system with switches and sliders, and the change shows at once.</p></div>
+    <div class="head"><p class="eyebrow"><b>03</b>Mesale Center</p><h2>Everything has a window, <em>nothing needs a dotfile</em></h2><p>Tiling desktops usually mean text files and shortcuts to memorise. Mesale Center sets every part of the system with switches and sliders, and the change shows at once.</p></div>
     <div class="cards">
       <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5S14 15 15 15h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><h3>Look</h3><p>Wallpaper, accent, light or dark. The bar, terminal, launcher and notifications follow.</p></article>
       <article><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="7" rx="2"/><rect x="13" y="13" width="8" height="7" rx="2"/></svg><h3>Desktop</h3><p>Gaps, corners, borders, blur and animations for Hyprland; panel and command bar for GNOME.</p></article>
@@ -88,12 +100,12 @@
   {{SCREENSHOTS}}
 
   <section class="wrap looks" id="looks">
-    <div class="head"><p class="eyebrow">EP.05 · Looks</p><h2>{{LOOK_COUNT}} skies, <em>all drawn by code</em></h2><p>Every wallpaper is painted by a program in the repository: anime skies, block worlds, neon cities, dreamscapes. Pick one and this page wears it, or press <kbd>L</kbd>.</p></div>
+    <div class="head"><p class="eyebrow"><b>05</b>Looks</p><h2>{{LOOK_COUNT}} skies, <em>all drawn by code</em></h2><p>Every wallpaper is painted by a program in the repository: cobalt orbits, anime skies, block worlds, neon cities, dreamscapes. Pick one and this page wears it, or press <kbd>L</kbd>.</p></div>
     <div class="look-row">{{LOOKS}}</div>
   </section>
 
   <section class="wrap features" id="features">
-    <div class="head"><p class="eyebrow">EP.06 · Features</p><h2>You pick <em>all {{FEATURE_COUNT}}</em> of them</h2><p>The installer's own list. Nothing is bundled or preselected; applications come included and can be unchecked. Already installed? Tick and copy the command, or use Mesale Center.</p></div>
+    <div class="head"><p class="eyebrow"><b>06</b>Features</p><h2>You pick <em>all {{FEATURE_COUNT}}</em> of them</h2><p>The installer's own list. Nothing is bundled or preselected; applications come included and can be unchecked. Already installed? Tick and copy the command, or use Mesale Center.</p></div>
     <label class="filter"><span class="sr">Search features</span><input id="filter" type="search" placeholder="Search features, for example “game” or “editor”" autocomplete="off"></label>
     <form id="picker">{{FEATURES}}</form>
     <p class="empty" id="empty" hidden>No feature matches that search.</p>
@@ -101,7 +113,7 @@
   </section>
 
   <section class="wrap install" id="install">
-    <div class="head"><p class="eyebrow">EP.07 · Install</p><h2>Up and running <em>in three steps</em></h2></div>
+    <div class="head"><p class="eyebrow"><b>07</b>Install</p><h2>Up and running <em>in three steps</em></h2></div>
     <ol class="steps">
       <li><h3>Download</h3><p>Get the latest ISO from <a href="{{REPO}}/releases">the releases page</a>.</p></li>
       <li><h3>Make a USB stick</h3><p>Use GNOME Disks, balenaEtcher or Ventoy. This erases the stick.</p></li>
@@ -111,7 +123,7 @@
   </section>
 
   <section class="wrap base" id="base">
-    <div class="head"><p class="eyebrow">EP.08 · Under the hood</p><h2>What it is <em>made of</em></h2></div>
+    <div class="head"><p class="eyebrow"><b>08</b>Under the hood</p><h2>What it is <em>made of</em></h2></div>
     <dl>
       <div><dt>Debian sid</dt><dd>The base system: Debian unstable, updated continuously.</dd></div>
       <div><dt>Kernel, Mesa, firmware</dt><dd>From Debian sid. <span data-version="linux-image-amd64"></span></dd></div>
@@ -123,7 +135,7 @@
   </section>
 
   <section class="wrap faq" id="faq">
-    <div class="head"><p class="eyebrow">EP.09 · Questions</p><h2>Good <em>to know</em></h2></div>
+    <div class="head"><p class="eyebrow"><b>09</b>Questions</p><h2>Good <em>to know</em></h2></div>
     <details><summary>Is it ready for everyday use?</summary><p>Not yet. It is in development and follows Debian unstable (sid), which can occasionally break on an update. Try it in a virtual machine or on a spare computer first.</p></details>
     <details><summary>GNOME or Hyprland: which one should I pick?</summary><p>GNOME if you like windows you place yourself and a search bar for everything. Hyprland if you want windows to tile on their own and the keyboard to do most of the work. Install Hyprland from Mesale Center and pick it at the login screen; you can keep both.</p></details>
     <details><summary>Can I add or remove things after installing?</summary><p>Yes. Open Mesale Center, or run <code>mesale-feature add</code> and <code>mesale-feature remove</code> in a terminal. The feature list above writes that command for you.</p></details>
@@ -136,7 +148,7 @@
 </main>
 
 <footer><div class="wrap">
-  <p class="next">Next episode</p>
+  <p class="next">The light goes on.</p>
   <p class="brand"><img src="img/mesale-flame.svg" width="36" height="36" alt="">Mesale OS</p>
   <p>{{VERSION}} “{{CODENAME}}”. Free software under the GNU GPL, version 3 or later.</p>
   <p class="links"><a href="{{REPO}}">Source on GitHub</a><a href="{{REPO}}/releases">All builds</a><a href="guides.html">Guides</a><a href="{{REPO}}/issues">Report a problem</a></p>

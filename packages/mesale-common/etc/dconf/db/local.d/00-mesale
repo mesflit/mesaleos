@@ -5,7 +5,7 @@ welcome-dialog-last-shown-version='999'
 
 [org/gnome/desktop/interface]
 color-scheme='prefer-dark'
-accent-color='purple'
+accent-color='blue'
 icon-theme='Adwaita'
 cursor-theme='Bibata-Modern-Ice'
 font-name='Inter 11'
@@ -15,12 +15,12 @@ clock-show-date=true
 show-battery-percentage=true
 
 [org/gnome/desktop/background]
-picture-uri='file:///usr/share/backgrounds/mesale/starfall.jpg'
-picture-uri-dark='file:///usr/share/backgrounds/mesale/starfall.jpg'
+picture-uri='file:///usr/share/backgrounds/mesale/cobalt.jpg'
+picture-uri-dark='file:///usr/share/backgrounds/mesale/cobalt.jpg'
 picture-options='zoom'
 
 [org/gnome/desktop/screensaver]
-picture-uri='file:///usr/share/backgrounds/mesale/starfall.jpg'
+picture-uri='file:///usr/share/backgrounds/mesale/cobalt.jpg'
 
 [org/gnome/desktop/wm/preferences]
 button-layout=':minimize,maximize,close'

@@ -44,12 +44,13 @@ def feature_html(groups):
     return "\n".join(out)
 
 
-DEFAULT_LOOK = "starfall"
+DEFAULT_LOOK = "cobalt"
 
 
 def look_html(looks):
-    # Anime skies first: they are the face of the site
-    order = sorted(looks, key=lambda k: looks[k].get("style") != "anime")
+    # Cobalt skies first, then the anime ones: they are the face of the site
+    first = {"cosmos": 0, "anime": 1}
+    order = sorted(looks, key=lambda k: first.get(looks[k].get("style"), 2))
     return "".join(
         f'<button type="button" class="look" data-look="{k}" data-dark="{str(looks[k]["dark"]).lower()}" '
         f'data-accent="{esc(looks[k].get("accent", "blue"))}" aria-pressed="{str(k == DEFAULT_LOOK).lower()}">'
@@ -67,7 +68,7 @@ def screenshot_html():
         f'<button type="button" class="shot-tab" data-shot="{k}" aria-pressed="{str(k == first).lower()}">'
         f'<img src="img/{k}.webp" width="320" height="180" alt="" loading="lazy"><span>{title}</span></button>'
         for k, title in shots)
-    return (f'<section class="wrap shots" id="screenshots"><div class="head"><p class="eyebrow">EP.04 · Screenshots</p>'
+    return (f'<section class="wrap shots" id="screenshots"><div class="head"><p class="eyebrow"><b>04</b>Screenshots</p>'
             f'<h2>See it before you <em>install it</em></h2></div>'
             f'<figure class="shot-main"><img id="shot" src="img/{first}.webp" width="1600" height="900" '
             f'alt="{first_title} of Mesale OS"></figure><div class="shot-tabs">{tabs}</div></section>')

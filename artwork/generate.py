@@ -17,9 +17,10 @@ import logo
 import scenes
 import anime
 import clouds
+import cosmos
 from looks import LOOKS
 
-RENDER = {"glass": glass.render, "aero": aero.render, "clouds": clouds.render, **scenes.RENDER, **anime.RENDER}
+RENDER = {"glass": glass.render, "aero": aero.render, "clouds": clouds.render, **scenes.RENDER, **anime.RENDER, **cosmos.RENDER}
 
 OUT = pathlib.Path(sys.argv[1])
 WIDTH = int(sys.argv[2]) if len(sys.argv) > 2 else 3840
@@ -47,7 +48,7 @@ def draw(key):
     # login screen can follow the wallpaper (/usr/lib/mesale/make-greeter).
     greeter = image.resize((1920, 1080), Image.LANCZOS).filter(ImageFilter.GaussianBlur(14))
     greeter.save(SHARE / f"mesale/greeter/{key}.jpg", quality=92)
-    if key == "starfall":   # the default look
+    if key == "cobalt":   # the default look
         dimmed = image.resize((1920, 1080), Image.LANCZOS).point(lambda p: int(p * .55))
         dimmed.save(SHARE / "mesale/grub.png")
         greeter.save(SHARE / "mesale/greeter.jpg", quality=92)   # until a user picks a wallpaper
