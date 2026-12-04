@@ -1,0 +1,11 @@
+// Mesale OS defaults for measwm. Your own ~/.config/measwm/config.kdl
+// replaces this file; `measwm --default-config` prints every setting.
+
+theme "horizon"
+accent "#3b2cff"
+terminal "foot" "ptyxis" "kgx"
+
+environment {
+    XCURSOR_THEME "Bibata-Modern-Ice"
+    XCURSOR_SIZE "24"
+}

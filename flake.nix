@@ -12,6 +12,11 @@
     url = "github:mesflit/mesale-dpi";
     inputs.nixpkgs.follows = "nixpkgs";
   };
+  # measwm, Mesale's own Wayland compositor, lives in its own repository too
+  inputs.measwm = {
+    url = "github:mesflit/measwm/ccr-5ef9c728-65605u";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
 
   outputs =
     {
@@ -19,6 +24,7 @@
       nixpkgs,
       play,
       dpi,
+      measwm,
     }:
     let
       system = "x86_64-linux";
@@ -30,6 +36,7 @@
         inherit artwork;
         play = play.packages.${system}.tree;
         dpi = dpi.packages.${system}.tree;
+        measwm = measwm.packages.${system}.tree;
         buildId = self.lastModifiedDate or "19700101000000";
       };
       website = pkgs.callPackage ./nix/website.nix { inherit artwork; };

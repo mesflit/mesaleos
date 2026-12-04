@@ -10,6 +10,7 @@
   artwork,
   play,
   dpi,
+  measwm,
   buildId,
 }:
 let
@@ -36,6 +37,7 @@ let
     mesale-nitro = "${linuwu-sense} ${../vendor/linuwu-sense-nitro-key.patch}";
     mesale-play = "${play}";
     mesale-dpi = "${dpi}";
+    mesale-measwm = "${measwm}";
   };
   source =
     name:
@@ -62,6 +64,7 @@ runCommand "mesale-repo"
     cp -r --no-preserve=all ${artwork}/. pkg/mesale-base/
     cp -r --no-preserve=all ${play}/. pkg/mesale-play/   # from mesflit/mesale-play
     cp -r --no-preserve=all ${dpi}/. pkg/mesale-dpi/     # from mesflit/mesale-dpi
+    cp -r --no-preserve=all ${measwm}/. pkg/mesale-measwm/  # from mesflit/measwm
     install -Dm644 ${../vendor/flathub.flatpakrepo} pkg/mesale-base/etc/flatpak/remotes.d/flathub.flatpakrepo
     install -Dm644 ${../vendor/nvidia-cuda.asc} pkg/mesale-base/usr/share/mesale/nvidia-cuda.asc
     # Updates need the archive key (nix run .#create-signing-key)

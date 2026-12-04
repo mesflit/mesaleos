@@ -20,6 +20,27 @@
         "type": "github"
       }
     },
+    "measwm": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796408370,
+        "narHash": "sha256-5XcKEA8J38ZOqqmsNjUbvQ3rsmLAx/9MO5FjkKv2o+8=",
+        "owner": "mesflit",
+        "repo": "measwm",
+        "rev": "0a9d37846ec57d2e60be3d7443a78a6822b4b394",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mesflit",
+        "ref": "ccr-5ef9c728-65605u",
+        "repo": "measwm",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795370043,
@@ -59,6 +80,7 @@
     "root": {
       "inputs": {
         "dpi": "dpi",
+        "measwm": "measwm",
         "nixpkgs": "nixpkgs",
         "play": "play"
       }

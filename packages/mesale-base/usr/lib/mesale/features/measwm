@@ -1,0 +1,11 @@
+GROUP=more
+NAME="measwm"
+DESC="Mesale's own scrolling desktop with its bar and app menu built in; pick measwm at login"
+NET=1
+PKGS="mesale-measwm"
+BIN=measwm
+KEEP="mesale-common"
+before_remove() {
+  dpkg-query -W -f='${db:Status-Status}\n' mesale-desktop mesale-hyprland 2>/dev/null | grep -qx installed ||
+    { echo "measwm is the only desktop: add GNOME or Hyprland first" >&2; return 1; }
+}
