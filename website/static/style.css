@@ -99,7 +99,7 @@ kbd { font: 600 .78rem var(--mono); color: var(--ink); border: 1px solid var(--l
 .badge { font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .2em; color: rgba(255, 255, 255, .8); padding: 6px 12px; border: 1px solid rgba(255, 255, 255, .28); background: rgba(5, 4, 26, .3); backdrop-filter: blur(8px); }
 /* The title glows and splits like light through a lens */
 .title { position: relative; font: italic 300 clamp(4.6rem, 16vw, 12.5rem)/.9 var(--serif); letter-spacing: -.02em; color: #fff;
-  text-shadow: -.025em 0 rgba(255, 60, 120, .28), .025em 0 rgba(60, 200, 255, .3), 0 0 .18em rgba(185, 189, 240, .9), 0 0 .6em rgba(59, 44, 255, .9);
+  text-shadow: -.012em 0 rgba(255, 80, 140, .18), .012em 0 rgba(80, 200, 255, .22), 0 0 .18em rgba(185, 189, 240, .9), 0 0 .6em rgba(59, 44, 255, .9);
   animation: dawn 1.6s cubic-bezier(.2, .7, .2, 1) both; }
 .title::after { content: attr(data-text); position: absolute; inset: 0; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .35); translate: .05em .05em; pointer-events: none; }
 @keyframes dawn { from { opacity: 0; filter: blur(14px) brightness(3); letter-spacing: .1em; } }
@@ -277,6 +277,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 24px; font: 500 .72rem var(
   .wrap { padding-inline: 16px; }
   .chip span:last-child { display: none; }
   .hud .tl { left: 16px; } .hud .bl { left: 16px; }
+  .badge { font-size: .62rem; letter-spacing: .12em; }
   .screen { aspect-ratio: auto; height: 460px; }
   .tiles { grid-template: 1.3fr 1fr 1fr / 1fr; } .win.term { grid-row: auto; }
 }
