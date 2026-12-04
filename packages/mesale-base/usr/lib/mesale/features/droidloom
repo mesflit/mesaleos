@@ -24,3 +24,10 @@ prepare() {
     PKGS=""
   fi
 }
+before_remove() {
+  # Droidloom's package helper looks for runuser in /usr/bin, as on Arch; Debian keeps it
+  # in /usr/sbin. Runtimes converted before their maintainer scripts made this link stop
+  # their own removal with "No such file or directory": make it for them. The runtime's
+  # postrm takes it away; for older runtimes it stays, pointing at Debian's runuser.
+  [ -e /usr/bin/runuser ] || ln -sf ../sbin/runuser /usr/bin/runuser
+}

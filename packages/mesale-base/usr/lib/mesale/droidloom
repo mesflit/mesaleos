@@ -74,9 +74,15 @@ if [ "$free" -lt $((need * 3 + (1 << 30))) ]; then
   exit 1
 fi
 
+# The helper is built for Arch, where runuser is /usr/bin/runuser; Debian has it in
+# /usr/sbin, and without it every helper step fails with "No such file or directory".
+# Each maintainer script that runs the helper links it first; the runtime's postrm
+# takes the link away again.
+RUNUSER_LINK='[ -e /usr/bin/runuser ] || ln -sf ../sbin/runuser /usr/bin/runuser'
+
 # The same steps as Droidloom's pacman hooks, as dpkg maintainer scripts.
 scripts() {
-  local dir=$1 name=$2 helper="[ -x $HELPER ] && $HELPER"
+  local dir=$1 name=$2 helper="[ -x $HELPER ] && { $RUNUSER_LINK; } && $HELPER"
   # Like 60-droidloom-upgrade.hook: only upgrading the runtime or the Android images
   # stops Droidloom first. Google apps go in before Android first starts, with no
   # Android storage yet, so before-upgrade has nothing to stop and fails there.
@@ -84,6 +90,8 @@ scripts() {
     printf '#!/bin/sh\nset -e\n[ "$1" = upgrade ] && %s before-upgrade\nexit 0\n' "$helper" >"$dir/preinst"
   [ "$name" = droidloom-runtime ] &&
     printf '#!/bin/sh\nset -e\n[ "$1" = remove ] && %s before-remove\nexit 0\n' "$helper" >"$dir/prerm"
+  [ "$name" = droidloom-runtime ] &&
+    printf '#!/bin/sh\nset -e\ncase "$1" in remove | purge) [ "$(readlink /usr/bin/runuser)" != ../sbin/runuser ] || rm -f /usr/bin/runuser ;; esac\nexit 0\n' >"$dir/postrm"
   # Pacman runs after-install once per transaction; dpkg configures the runtime and
   # Google apps last, so they run it. Like the pacman hook, a failure is only reported.
   case "$name" in droidloom-runtime | droidloom-gapps)
@@ -95,12 +103,12 @@ if [ -d /run/systemd/system ]; then
   modprobe binder_linux 2>/dev/null || echo "droidloom: could not load binder_linux; Android needs binderfs." >&2
   systemctl daemon-reload || true
 fi
-[ ! -x $HELPER ] || $HELPER after-install || echo "droidloom: package configuration failed; run: sudo $HELPER after-install" >&2
+[ ! -x $HELPER ] || { $RUNUSER_LINK && $HELPER after-install; } || echo "droidloom: package configuration failed; run: sudo $HELPER after-install" >&2
 exit 0
 EOF
     ;;
   esac
-  chmod 755 "$dir"/preinst "$dir"/prerm "$dir"/postinst 2>/dev/null || true
+  chmod 755 "$dir"/preinst "$dir"/prerm "$dir"/postinst "$dir"/postrm 2>/dev/null || true
 }
 
 debs=()
