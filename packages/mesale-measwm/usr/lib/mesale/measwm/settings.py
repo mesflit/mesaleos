@@ -134,8 +134,8 @@ def atomic_write(path, text):
 
 
 def look():
-    """Accent and pointer from the Look page (GNOME's interface settings)."""
-    result = {"accent": "blue", "cursor": "", "cursor_size": 24}
+    """Accent, pointer and icons from the Look page (GNOME's interface settings)."""
+    result = {"accent": "blue", "cursor": "", "cursor_size": 24, "icons": ""}
     try:
         from gi.repository import Gio
     except ImportError:
@@ -145,7 +145,8 @@ def look():
     if schema is None:
         return result
     store = Gio.Settings.new("org.gnome.desktop.interface")
-    for key, name in (("accent", "accent-color"), ("cursor", "cursor-theme"), ("cursor_size", "cursor-size")):
+    for key, name in (("accent", "accent-color"), ("cursor", "cursor-theme"), ("cursor_size", "cursor-size"),
+                      ("icons", "icon-theme")):
         if schema.has_key(name):
             result[key] = store.get_value(name).unpack()
     return result
@@ -172,6 +173,7 @@ def kdl(s, lk):
         f"theme {q(s['theme'])}",
         f"accent {q(accent_hex(lk['accent']))}",
         f"blur {b(s['blur'])}",
+        f"icon-theme {q(lk['icons'])}",
         f"xwayland {b(s['xwayland'])}",
         "layout {",
         f"    gaps {int(s['gaps'])}",
